@@ -16,7 +16,6 @@
       spec_platform_val: "Roblox • Em breve",
       spec_build_label: "STATUS DE BUILD",
       spec_build_val: "Em polimento (80%)",
-      spec_origin_label: "COORDENADAS",
       project_meta: "ROBLOX • EM BREVE",
       project_desc:
         "Comece na Série D com um campo simples e construa um gigante continental no Roblox.",
@@ -85,7 +84,6 @@
       spec_platform_val: "Roblox • Coming soon",
       spec_build_label: "BUILD STATUS",
       spec_build_val: "In polish (80%)",
-      spec_origin_label: "COORDINATES",
       project_meta: "ROBLOX • COMING SOON",
       project_desc:
         "Start in Série D with a basic pitch and build a continental football club on Roblox.",
