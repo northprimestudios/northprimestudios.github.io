@@ -5,7 +5,7 @@
       nav_launch: "Lançamento",
       nav_about: "Estúdio",
       nav_contact: "Contato",
-      hero_eyebrow: "NORTE DE MINAS • BRASIL",
+      hero_eyebrow: "JURAMENTO • NORTE DE MINAS • BRASIL",
       hero_slogan: "O futuro do entretenimento digital, forjado no Norte de Minas.",
       terminal_label: "Código em compilação...",
       hero_cta_primary: "Primeiro Lançamento",
@@ -36,22 +36,20 @@
       about_tag: "02 — SOBRE O ESTÚDIO",
       about_heading: "Independência, identidade e obsessão por progressão.",
       about_p1:
-        "A <strong>North Prime Studios</strong> é um estúdio independente brasileiro forjado no Norte de Minas Gerais. Nascemos com o propósito de construir experiências digitais marcantes, unindo direção visual limpa, performance e sistemas de progressão profundamente viciantes.",
+        "A <strong>North Prime Studios</strong> é um estúdio independente brasileiro forjado em Juramento, no Norte de Minas Gerais. Nascemos com o propósito de construir experiências digitais marcantes, unindo direção visual limpa, performance e sistemas de progressão profundamente viciantes.",
       about_p2:
         "Cada projeto é projetado nos detalhes — do primeiro clique até o endgame — para transformar ideias ambiciosas em mundos onde evoluir sempre compensa.",
-      pillar_1_title: "Raiz no Norte de Minas",
+      studio_loc: "Juramento, Minas Gerais — Brasil",
+      pillar_1_title: "Raiz em Juramento, MG",
       pillar_1_desc:
-        "Criatividade independente brasileira pensada para alcançar jogadores no mundo inteiro.",
+        "Criatividade independente do Norte de Minas pensada para alcançar jogadores no mundo inteiro.",
       pillar_2_title: "Sistemas de Progressão",
       pillar_2_desc:
         "Loops de evolução bem calibrados, metas claras e sensação real de crescimento contínuo.",
       pillar_3_title: "Construído com a Comunidade",
       pillar_3_desc:
         "Desenvolvimento transparente, escuta ativa e atualizações guiadas por quem joga.",
-      footer_tagline: "Norte de Minas Gerais, Brasil • northprimestudios.com",
-      copy_email: "Copiar e-mail de contato",
-      copied_email_btn: "E-mail copiado!",
-      copied_toast: "E-mail copiado: contato@northprimestudios.com",
+      footer_tagline: "Juramento, Norte de Minas Gerais — Brasil • northprimestudios.com",
       footer_rights: "© 2026 North Prime Studios. Todos os direitos reservados.",
     },
     en: {
@@ -59,7 +57,7 @@
       nav_launch: "First Release",
       nav_about: "Studio",
       nav_contact: "Contact",
-      hero_eyebrow: "NORTH OF MINAS GERAIS • BRAZIL",
+      hero_eyebrow: "JURAMENTO • NORTHERN MINAS GERAIS • BRAZIL",
       hero_slogan: "The future of digital entertainment, forged in Northern Minas Gerais.",
       terminal_label: "Compiling code...",
       hero_cta_primary: "First Release",
@@ -90,22 +88,20 @@
       about_tag: "02 — ABOUT THE STUDIO",
       about_heading: "Independence, identity, and obsession with progression.",
       about_p1:
-        "<strong>North Prime Studios</strong> is an independent Brazilian game studio forged in Northern Minas Gerais. We build engaging digital experiences combining clean art direction, performance, and deeply addictive progression systems.",
+        "<strong>North Prime Studios</strong> is an independent Brazilian game studio forged in Juramento, Northern Minas Gerais. We build engaging digital experiences combining clean art direction, performance, and deeply addictive progression systems.",
       about_p2:
         "Every project is engineered down to the details — from the very first click to endgame — turning ambitious ideas into worlds where progression always feels rewarding.",
-      pillar_1_title: "Forged in Minas Gerais",
+      studio_loc: "Juramento, Minas Gerais — Brazil",
+      pillar_1_title: "Roots in Juramento, MG",
       pillar_1_desc:
-        "Independent Brazilian creativity crafted to reach players around the world.",
+        "Independent creativity from Northern Minas Gerais crafted to reach players around the world.",
       pillar_2_title: "Progression Engineering",
       pillar_2_desc:
         "Carefully tuned progression loops, clear milestones, and a genuine sense of growth.",
       pillar_3_title: "Built with Community",
       pillar_3_desc:
         "Transparent development, active listening, and updates shaped by players.",
-      footer_tagline: "Northern Minas Gerais, Brazil • northprimestudios.com",
-      copy_email: "Copy contact email",
-      copied_email_btn: "Email copied!",
-      copied_toast: "Email copied: contato@northprimestudios.com",
+      footer_tagline: "Juramento, Northern Minas Gerais — Brazil • northprimestudios.com",
       footer_rights: "© 2026 North Prime Studios. All rights reserved.",
     },
   };
