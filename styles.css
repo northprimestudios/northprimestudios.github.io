@@ -444,27 +444,63 @@ a {
 
 .game-media {
   position: relative;
-  min-height: 280px;
-  max-height: 420px;
+  aspect-ratio: 16 / 9;
+  max-height: 520px;
+  width: 100%;
   overflow: hidden;
-  background: #10141b;
+  background: #0d1016;
 }
 
-.game-media img {
+.game-media img,
+.game-media video {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  display: block;
+  transition: opacity 260ms ease, transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.game-card:hover .game-media img {
-  transform: scale(1.03);
+.game-media img.is-swapping {
+  opacity: 0.45;
 }
 
 .game-media-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(11, 13, 16, 0.25) 0%, rgba(16, 20, 26, 0.88) 100%);
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(11, 13, 16, 0.38) 0%, rgba(11, 13, 16, 0.04) 45%, rgba(11, 13, 16, 0.58) 100%);
+}
+
+.media-play-btn {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1.15rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(11, 13, 16, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+  color: #f3f4f6;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.media-play-btn:hover {
+  background: rgba(243, 244, 246, 0.16);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-1px);
+}
+
+.media-play-btn.playing {
+  background: rgba(243, 244, 246, 0.95);
+  color: #0b0d10;
+  border-color: #ffffff;
 }
 
 .game-badges {
@@ -531,13 +567,31 @@ a {
   font-size: 1.02rem;
 }
 
-/* Progression Ladder */
+/* Interactive Club & Progression Ladder */
 
 .ladder-block {
-  padding: 1.15rem 1.25rem;
+  padding: 1.2rem 1.25rem;
   border-radius: var(--radius-md);
-  background: rgba(11, 13, 16, 0.58);
+  background: rgba(11, 13, 16, 0.62);
   border: 1px solid var(--border);
+}
+
+.showcase-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.showcase-top-row .ladder-caption {
+  margin-bottom: 0;
+}
+
+.showcase-hint {
+  font-size: 0.78rem;
+  color: var(--text-muted);
 }
 
 .ladder-caption {
@@ -546,13 +600,57 @@ a {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--text-muted);
-  margin-bottom: 0.8rem;
+  margin-bottom: 0.75rem;
+}
+
+.club-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.club-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.46rem 0.85rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition), color var(--transition), transform var(--transition);
+}
+
+.club-btn:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--border-strong);
+}
+
+.club-btn.active {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(255, 255, 255, 0.36);
+}
+
+.club-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.media-tag {
+  font-size: 0.65rem;
+  opacity: 0.72;
+  margin-left: 0.1rem;
 }
 
 .division-ladder {
-  list-style: none;
-  margin: 0;
-  padding: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -560,26 +658,36 @@ a {
 }
 
 .div-step {
-  padding: 0.42rem 0.8rem;
-  border-radius: 8px;
+  padding: 0.48rem 0.9rem;
+  border-radius: 9px;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--border);
   font-family: var(--font-display);
   font-size: 0.86rem;
   font-weight: 600;
   color: var(--text-secondary);
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition), color var(--transition), transform var(--transition);
 }
 
-.div-step-apex {
-  background: rgba(243, 244, 246, 0.12);
-  border-color: rgba(243, 244, 246, 0.35);
-  color: #ffffff;
+.div-step:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.div-step.active {
+  background: #f3f4f6;
+  border-color: #ffffff;
+  color: #0b0d10;
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.14);
 }
 
 .div-arrow {
   color: var(--text-muted);
   font-family: var(--font-mono);
   font-size: 0.85rem;
+  user-select: none;
 }
 
 /* Mechanics Grid */

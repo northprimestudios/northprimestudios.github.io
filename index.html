@@ -124,18 +124,38 @@
         <article class="game-card reveal">
           <div class="game-media">
             <img
-              src="assets/fbt-stadium.jpg"
-              alt="Estádio de futebol iluminado à noite representando Futebol Brasileiro Tycoon"
-              loading="lazy"
+              id="tycoon-img"
+              src="assets/tycoon/rubro-negro-fc/continental.jpg"
+              alt="Evolução real de estádio no Futebol Brasileiro Tycoon"
             />
+            <video
+              id="tycoon-video"
+              class="hidden"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="metadata"
+            ></video>
             <div class="game-media-overlay"></div>
             <div class="game-badges">
               <span class="pill pill-live">
                 <span class="dot-emerald" aria-hidden="true"></span>
                 <span data-i18n="game_badge_roblox">Em breve no Roblox</span>
               </span>
-              <span class="pill pill-subtle" data-i18n="game_badge_genre">Tycoon • Gestão Esportiva</span>
+              <span id="tycoon-stage-badge" class="pill pill-subtle">
+                Rubro-Negro FC • Divisão Continental
+              </span>
             </div>
+            <button
+              type="button"
+              id="tycoon-autoplay-btn"
+              class="media-play-btn"
+              aria-pressed="false"
+            >
+              <span id="tycoon-autoplay-icon" aria-hidden="true">▶</span>
+              <span id="tycoon-autoplay-text" data-i18n="autoplay_start">Ver evolução</span>
+            </button>
           </div>
 
           <div class="game-content">
@@ -146,20 +166,65 @@
               </p>
             </div>
 
-            <!-- Division Progression Ladder -->
+            <!-- Interactive Club & Division Showcase -->
             <div class="ladder-block">
-              <div class="ladder-caption" data-i18n="ladder_caption">Jornada de ascensão</div>
-              <ol class="division-ladder" aria-label="Divisões do jogo">
-                <li class="div-step"><span data-i18n="div_d">Série D</span></li>
-                <li class="div-arrow" aria-hidden="true">→</li>
-                <li class="div-step"><span data-i18n="div_c">Série C</span></li>
-                <li class="div-arrow" aria-hidden="true">→</li>
-                <li class="div-step"><span data-i18n="div_b">Série B</span></li>
-                <li class="div-arrow" aria-hidden="true">→</li>
-                <li class="div-step"><span data-i18n="div_a">Série A</span></li>
-                <li class="div-arrow" aria-hidden="true">→</li>
-                <li class="div-step div-step-apex"><span data-i18n="div_cont">Divisão Continental</span></li>
-              </ol>
+              <div class="showcase-top-row">
+                <div class="ladder-caption" data-i18n="club_caption">Clube em exibição (prints & vídeos reais in-game)</div>
+                <div class="showcase-hint" data-i18n="showcase_hint">Clique nas divisões para evoluir o estádio</div>
+              </div>
+
+              <div class="club-selector" role="tablist" aria-label="Selecionar clube">
+                <button type="button" class="club-btn active" data-club="rubro-negro-fc" role="tab" aria-selected="true">
+                  <span class="club-dot" style="background:#ef4444"></span>
+                  <span>Rubro-Negro FC</span>
+                </button>
+                <button type="button" class="club-btn" data-club="celeste-fc" role="tab" aria-selected="false">
+                  <span class="club-dot" style="background:#3b82f6"></span>
+                  <span>Celeste FC</span>
+                </button>
+                <button type="button" class="club-btn" data-club="alvinegro-fc" role="tab" aria-selected="false">
+                  <span class="club-dot" style="background:#e5e7eb"></span>
+                  <span>Alvinegro FC</span>
+                </button>
+                <button type="button" class="club-btn" data-club="alviverde-fc" role="tab" aria-selected="false">
+                  <span class="club-dot" style="background:#22c55e"></span>
+                  <span>Alviverde FC</span>
+                  <span class="media-tag" aria-hidden="true">▶</span>
+                </button>
+                <button type="button" class="club-btn" data-club="imortal-fc" role="tab" aria-selected="false">
+                  <span class="club-dot" style="background:#38bdf8"></span>
+                  <span>Imortal FC</span>
+                  <span class="media-tag" aria-hidden="true">▶</span>
+                </button>
+                <button type="button" class="club-btn" data-club="tricolor-fc" role="tab" aria-selected="false">
+                  <span class="club-dot" style="background:#f97316"></span>
+                  <span>Tricolor FC</span>
+                  <span class="media-tag" aria-hidden="true">▶</span>
+                </button>
+              </div>
+
+              <div class="ladder-caption" style="margin-top: 1rem;" data-i18n="ladder_caption">Jornada de ascensão</div>
+              <div class="division-ladder" role="tablist" aria-label="Divisões do jogo">
+                <button type="button" class="div-step" data-stage="serie-d" role="tab" aria-selected="false">
+                  <span data-i18n="div_d">Série D</span>
+                </button>
+                <span class="div-arrow" aria-hidden="true">→</span>
+                <button type="button" class="div-step" data-stage="serie-c" role="tab" aria-selected="false">
+                  <span data-i18n="div_c">Série C</span>
+                </button>
+                <span class="div-arrow" aria-hidden="true">→</span>
+                <button type="button" class="div-step" data-stage="serie-b" role="tab" aria-selected="false">
+                  <span data-i18n="div_b">Série B</span>
+                </button>
+                <span class="div-arrow" aria-hidden="true">→</span>
+                <button type="button" class="div-step" data-stage="serie-a" role="tab" aria-selected="false">
+                  <span data-i18n="div_a">Série A</span>
+                </button>
+                <span class="div-arrow" aria-hidden="true">→</span>
+                <button type="button" class="div-step div-step-apex active" data-stage="continental" role="tab" aria-selected="true">
+                  <span data-i18n="div_cont">Divisão Continental</span>
+                </button>
+              </div>
             </div>
 
             <!-- Core Mechanics Grid -->

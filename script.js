@@ -16,6 +16,10 @@
       game_badge_genre: "Tycoon • Gestão Esportiva",
       game_lead:
         "Assuma um clube modesto e lidere sua ascensão no cenário nacional — construindo um verdadeiro império dentro e fora de campo.",
+      club_caption: "Clube em exibição (prints & vídeos reais in-game)",
+      showcase_hint: "Clique nas divisões para evoluir o estádio",
+      autoplay_start: "Ver evolução",
+      autoplay_stop: "Pausar evolução",
       ladder_caption: "Jornada de ascensão",
       div_d: "Série D",
       div_c: "Série C",
@@ -68,6 +72,10 @@
       game_badge_genre: "Tycoon • Football Management",
       game_lead:
         "Take over a modest Brazilian club and lead its rise to the top — building a true football empire on and off the pitch.",
+      club_caption: "Featured club (real in-game screenshots & clips)",
+      showcase_hint: "Click divisions to evolve the stadium",
+      autoplay_start: "Play evolution",
+      autoplay_stop: "Pause evolution",
       ladder_caption: "Progression path",
       div_d: "Série D",
       div_c: "Série C",
@@ -232,6 +240,174 @@
     });
   }
 
+  // ---------- Interactive Tycoon Club & Division Showcase ----------
+  const CLUBS = {
+    "rubro-negro-fc": { name: "Rubro-Negro FC", type: "image" },
+    "celeste-fc": { name: "Celeste FC", type: "image" },
+    "alvinegro-fc": { name: "Alvinegro FC", type: "image" },
+    "alviverde-fc": { name: "Alviverde FC", type: "video" },
+    "imortal-fc": { name: "Imortal FC", type: "video" },
+    "tricolor-fc": { name: "Tricolor FC", type: "video" },
+  };
+
+  const STAGES = [
+    { id: "serie-d", i18n: "div_d" },
+    { id: "serie-c", i18n: "div_c" },
+    { id: "serie-b", i18n: "div_b" },
+    { id: "serie-a", i18n: "div_a" },
+    { id: "continental", i18n: "div_cont" },
+  ];
+
+  let activeClub = "rubro-negro-fc";
+  let activeStage = "continental";
+  let autoplayTimer = null;
+
+  function preloadClubImages(clubId) {
+    const club = CLUBS[clubId];
+    if (!club || club.type !== "image") return;
+    STAGES.forEach((st) => {
+      const pre = new Image();
+      pre.src = `assets/tycoon/${clubId}/${st.id}.jpg`;
+    });
+  }
+
+  function updateStageBadge() {
+    const badge = document.getElementById("tycoon-stage-badge");
+    if (!badge) return;
+    const club = CLUBS[activeClub];
+    const stObj = STAGES.find((s) => s.id === activeStage) || STAGES[4];
+    const stageLabel = TRANSLATIONS[currentLang][stObj.i18n] || stObj.id;
+    const suffix = club.type === "video" ? " • Clip" : "";
+    badge.textContent = `${club.name} • ${stageLabel}${suffix}`;
+  }
+
+  function renderTycoonMedia() {
+    const imgEl = document.getElementById("tycoon-img");
+    const vidEl = document.getElementById("tycoon-video");
+    const club = CLUBS[activeClub];
+    if (!imgEl || !vidEl || !club) return;
+
+    if (club.type === "image") {
+      vidEl.pause();
+      vidEl.classList.add("hidden");
+      vidEl.removeAttribute("src");
+      imgEl.classList.remove("hidden");
+
+      const nextSrc = `assets/tycoon/${activeClub}/${activeStage}.jpg`;
+      if (!imgEl.getAttribute("src") || !imgEl.getAttribute("src").endsWith(nextSrc)) {
+        imgEl.classList.add("is-swapping");
+        const loader = new Image();
+        loader.onload = () => {
+          imgEl.src = nextSrc;
+          imgEl.alt = `${club.name} — ${activeStage} — Futebol Brasileiro Tycoon`;
+          requestAnimationFrame(() => imgEl.classList.remove("is-swapping"));
+        };
+        loader.src = nextSrc;
+      }
+      preloadClubImages(activeClub);
+    } else {
+      imgEl.classList.add("hidden");
+      vidEl.classList.remove("hidden");
+      const nextSrc = `assets/tycoon/${activeClub}/${activeStage}.mp4`;
+      if (vidEl.getAttribute("src") !== nextSrc) {
+        vidEl.src = nextSrc;
+        vidEl.load();
+        vidEl.play().catch(() => {});
+      }
+    }
+
+    document.querySelectorAll(".club-btn").forEach((btn) => {
+      const isAct = btn.getAttribute("data-club") === activeClub;
+      btn.classList.toggle("active", isAct);
+      btn.setAttribute("aria-selected", String(isAct));
+    });
+
+    document.querySelectorAll(".div-step[data-stage]").forEach((btn) => {
+      const isAct = btn.getAttribute("data-stage") === activeStage;
+      btn.classList.toggle("active", isAct);
+      btn.setAttribute("aria-selected", String(isAct));
+    });
+
+    updateStageBadge();
+  }
+
+  function stopAutoplay() {
+    if (autoplayTimer) {
+      clearInterval(autoplayTimer);
+      autoplayTimer = null;
+    }
+    const btn = document.getElementById("tycoon-autoplay-btn");
+    const icon = document.getElementById("tycoon-autoplay-icon");
+    const text = document.getElementById("tycoon-autoplay-text");
+    if (btn) {
+      btn.classList.remove("playing");
+      btn.setAttribute("aria-pressed", "false");
+    }
+    if (icon) icon.textContent = "▶";
+    if (text) text.textContent = TRANSLATIONS[currentLang].autoplay_start;
+  }
+
+  function startAutoplay() {
+    stopAutoplay();
+    const club = CLUBS[activeClub];
+    const intervalMs = club && club.type === "video" ? 4200 : 1450;
+
+    // Start from Série D so the user watches the full evolution
+    activeStage = "serie-d";
+    renderTycoonMedia();
+
+    const btn = document.getElementById("tycoon-autoplay-btn");
+    const icon = document.getElementById("tycoon-autoplay-icon");
+    const text = document.getElementById("tycoon-autoplay-text");
+    if (btn) {
+      btn.classList.add("playing");
+      btn.setAttribute("aria-pressed", "true");
+    }
+    if (icon) icon.textContent = "❚❚";
+    if (text) text.textContent = TRANSLATIONS[currentLang].autoplay_stop;
+
+    autoplayTimer = setInterval(() => {
+      const idx = STAGES.findIndex((s) => s.id === activeStage);
+      const nextIdx = (idx + 1) % STAGES.length;
+      activeStage = STAGES[nextIdx].id;
+      renderTycoonMedia();
+    }, intervalMs);
+  }
+
+  function initTycoonShowcase() {
+    document.querySelectorAll(".club-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const clubId = btn.getAttribute("data-club");
+        if (!clubId || !CLUBS[clubId]) return;
+        const wasPlaying = Boolean(autoplayTimer);
+        stopAutoplay();
+        activeClub = clubId;
+        renderTycoonMedia();
+        if (wasPlaying) startAutoplay();
+      });
+    });
+
+    document.querySelectorAll(".div-step[data-stage]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const st = btn.getAttribute("data-stage");
+        if (!st) return;
+        stopAutoplay();
+        activeStage = st;
+        renderTycoonMedia();
+      });
+    });
+
+    const playBtn = document.getElementById("tycoon-autoplay-btn");
+    if (playBtn) {
+      playBtn.addEventListener("click", () => {
+        if (autoplayTimer) stopAutoplay();
+        else startAutoplay();
+      });
+    }
+
+    renderTycoonMedia();
+  }
+
   // ---------- Scroll Reveal ----------
   function initReveal() {
     const items = document.querySelectorAll(".reveal");
@@ -266,11 +442,19 @@
     document.querySelectorAll(".lang-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         applyLanguage(btn.getAttribute("data-lang"));
+        updateStageBadge();
+        const text = document.getElementById("tycoon-autoplay-text");
+        if (text) {
+          text.textContent = autoplayTimer
+            ? TRANSLATIONS[currentLang].autoplay_stop
+            : TRANSLATIONS[currentLang].autoplay_start;
+        }
       });
     });
 
     animateTerminalBar();
     initCopyEmail();
+    initTycoonShowcase();
     initReveal();
   });
 })();
