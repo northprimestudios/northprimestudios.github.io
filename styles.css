@@ -720,7 +720,11 @@ button {
 }
 
 .showcase-foot {
-  margin-top: 1.75rem;
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
 }
 
 .text-link {
