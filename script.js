@@ -1,329 +1,143 @@
 (() => {
   const TRANSLATIONS = {
     pt: {
-      page_title: "North Prime Studios — O futuro do entretenimento digital",
-      side_nav_title: "Navegação",
-      nav_home: "Início",
-      nav_launch: "Primeiro Lançamento",
-      nav_roadmap: "Roadmap",
-      nav_about: "Sobre o Estúdio",
-      nav_faq: "Dúvidas (FAQ)",
+      page_title: "North Prime Studios — Estúdio Independente de Jogos",
+      nav_project: "Projeto",
+      nav_progress: "Progresso",
+      nav_studio: "Estúdio",
       nav_contact: "Contato",
-      side_theme_title: "Aparência",
-      theme_dark: "Escuro",
-      theme_light: "Claro",
-      side_lang_title: "Idioma",
-      hero_slogan: "O futuro do entretenimento digital, feito no Norte de Minas.",
-      terminal_label: "Código em compilação...",
-      hero_cta_primary: "Conhecer Primeiro Lançamento",
-      launch_tag: "01 — PRIMEIRO LANÇAMENTO",
-      launch_heading: "Em desenvolvimento",
-      game_badge_roblox: "Em breve no Roblox",
-      game_lead:
-        "Assuma um clube modesto e lidere sua ascensão no cenário nacional — construindo um verdadeiro império dentro e fora de campo.",
-      club_caption: "Clube em exibição (prints & vídeos reais in-game)",
-      showcase_hint: "Clique nas divisões para evoluir o estádio",
-      autoplay_start: "Ver evolução",
-      autoplay_stop: "Pausar evolução",
-      ladder_caption: "Jornada de ascensão",
+      menu_open: "Menu",
+      menu_close: "Fechar",
+      hero_kicker: "ESTÚDIO INDEPENDENTE • JURAMENTO, MG",
+      hero_subtitle: "Jogos de simulação e progressão feitos no Norte de Minas.",
+      hero_cta_primary: "Ver Futebol Brasileiro Tycoon",
+      spec_project_label: "PROJETO ATUAL",
+      spec_platform_label: "PLATAFORMA",
+      spec_platform_val: "Roblox • Em breve",
+      spec_build_label: "STATUS DE BUILD",
+      spec_build_val: "Em polimento (80%)",
+      spec_origin_label: "COORDENADAS",
+      project_meta: "ROBLOX • EM BREVE",
+      project_desc:
+        "Comece na Série D com um campo simples e construa um gigante continental no Roblox.",
       div_d: "Série D",
       div_c: "Série C",
       div_b: "Série B",
       div_a: "Série A",
       div_cont: "Divisão Continental",
-      mech_1_title: "Estádio & Expansão",
+      autoplay_start: "Ver evolução",
+      autoplay_stop: "Pausar",
+      fullscreen_btn: "Tela cheia ↗",
+      mech_1_title: "Estádio",
       mech_1_desc:
-        "Amplie arquibancadas, iluminação e setores para transformar sua casa em um caldeirão lotado.",
+        "Expanda arquibancadas, iluminação, setores e loja oficial conforme o público cresce a cada acesso.",
       mech_2_title: "Centro de Treinamento",
       mech_2_desc:
-        "Evolua estruturas técnicas, base e preparação do elenco para encarar divisões cada vez mais fortes.",
-      mech_3_title: "Império do Clube",
+        "Desbloqueie campos auxiliares, logística de equipe, ônibus e heliponto para sustentar a subida.",
+      mech_3_title: "Gestão do Clube",
       mech_3_desc:
-        "Escale receita, gestão e prestígio até conquistar a glória máxima na Divisão Continental.",
-      game_cta: "Acompanhar novidades no Instagram",
-      game_cta_note: "Devlogs, prévias e datas de teste no @northprimestudios",
-      road_tag: "02 — ROADMAP DE DESENVOLVIMENTO",
-      road_heading: "Rumo ao lançamento",
-      road_status_done: "Concluído",
-      road_status_active: "Em andamento • 80%",
-      road_status_next: "Próximo passo",
-      road_1_title: "Base do Tycoon & 6 Clubes",
-      road_1_desc:
-        "Sistema econômico, identidade visual exclusiva para 6 clubes e arquitetura completa das bases jogáveis.",
-      road_2_title: "Evolução Série D → Continental",
-      road_2_desc:
-        "Todos os 5 estágios de evolução do estádio, centro de treinamento, megastore, ônibus e heliponto.",
-      road_3_title: "Polimento & Otimização",
-      road_3_desc:
-        "Balanceamento de progressão, interface responsiva e performance fluida no celular e no PC.",
-      road_4_title: "Testes & Lançamento no Roblox",
-      road_4_desc:
-        "Acesso antecipado com a comunidade do Instagram seguido pelo lançamento oficial para todos os jogadores.",
-      about_tag: "03 — SOBRE O ESTÚDIO",
-      about_heading: "Independência, identidade e obsessão por progressão.",
+        "Equilibre receita e investimento da Série D até a Divisão Continental sem quebrar o ritmo de jogo.",
+      project_cta: "Acompanhar o desenvolvimento no Instagram ↗",
+      road_kicker: "DESENVOLVIMENTO",
+      road_title: "Status e etapas",
+      road_1_title: "Base do Tycoon e 6 clubes",
+      road_1_desc: "Economia principal e estrutura jogável própria para seis clubes brasileiros.",
+      road_2_title: "Evolução da Série D à Continental",
+      road_2_desc: "Cinco estágios visuais completos de estádio, CT e instalações do clube.",
+      road_3_title: "Polimento e otimização",
+      road_3_desc: "Ajuste de progressão, interface limpa e estabilidade no celular e no PC.",
+      road_4_title: "Testes e lançamento no Roblox",
+      road_4_desc: "Testes iniciais com a comunidade seguidos pela abertura pública no Roblox.",
+      status_done: "CONCLUÍDO",
+      status_active: "EM POLIMENTO — 80%",
+      status_next: "PRÓXIMA ETAPA",
+      about_kicker: "O ESTÚDIO",
+      about_title: "Feito no Norte de Minas.",
       about_p1:
-        "A <strong>North Prime Studios</strong> é um estúdio independente brasileiro feito em Juramento, no Norte de Minas Gerais. Nascemos com o propósito de construir experiências digitais marcantes, unindo direção visual limpa, performance e sistemas de progressão profundamente viciantes.",
+        "A North Prime Studios é um estúdio independente sediado em Juramento, no Norte de Minas Gerais. Criamos jogos focados em simulação, gestão e progressão clara, onde cada melhoria muda o que acontece em tela.",
       about_p2:
-        "Cada projeto é projetado nos detalhes — do primeiro clique até o endgame — para transformar ideias ambiciosas em mundos onde evoluir sempre compensa.",
-      studio_loc: "Juramento, Minas Gerais — Brasil",
-      pillar_1_title: "Raiz em Juramento, MG",
-      pillar_1_desc:
-        "Criatividade independente feita no Norte de Minas e pensada para alcançar jogadores no mundo inteiro.",
-      pillar_2_title: "Sistemas de Progressão",
-      pillar_2_desc:
-        "Loops de evolução bem calibrados, metas claras e sensação real de crescimento contínuo.",
-      pillar_3_title: "Construído com a Comunidade",
-      pillar_3_desc:
-        "Desenvolvimento transparente, escuta ativa e atualizações guiadas por quem joga.",
-      faq_tag: "04 — PERGUNTAS FREQUENTES",
-      faq_heading: "Tire suas dúvidas",
-      faq_1_q: "Quando o Futebol Brasileiro Tycoon será lançado?",
-      faq_1_a:
-        "O jogo está em fase avançada de compilação e polimento (80%). Anunciaremos as datas de teste e o lançamento oficial em primeira mão no Instagram @northprimestudios.",
-      faq_2_q: "O jogo será gratuito e vai rodar em celular e PC?",
-      faq_2_a:
-        "Sim! O Futebol Brasileiro Tycoon será gratuito para jogar no Roblox e está sendo otimizado para rodar com fluidez tanto no celular quanto no PC.",
-      faq_3_q: "Como funciona a evolução dos clubes no jogo?",
-      faq_3_a:
-        "Você escolhe seu clube e começa na Série D com uma estrutura simples. Conforme gera receita e evolui estádio, centro de treinamento e instalações, sobe para Série C, Série B, Série A e conquista a Divisão Continental.",
-      faq_4_q: "Como falar com o estúdio para parcerias ou imprensa?",
-      faq_4_a:
-        "Basta clicar no nosso e-mail northprimestudios@gmail.com no rodapé ou no menu lateral para abrir direto o Gmail pronto para envio.",
-      footer_tagline: "Juramento, Norte de Minas Gerais — Brasil • northprimestudios.com",
-      footer_rights: "© 2026 North Prime Studios. Todos os direitos reservados.",
+        "Nosso trabalho prioriza acabamento visual direto, sistemas bem calibrados e desempenho consistente em qualquer dispositivo, começando pelo ecossistema do Roblox.",
+      meta_founded_label: "FUNDAÇÃO",
+      meta_location_label: "LOCALIZAÇÃO",
+      meta_focus_label: "FOCO",
+      meta_focus_val: "Simulação e progressão",
+      footer_loc: "Juramento, Norte de Minas Gerais, Brasil",
+      copy_email: "Copiar e-mail",
+      copied_email: "Copiado",
+      footer_rights: "© 2026 North Prime Studios",
+      lb_close: "Fechar [ESC]",
+      clip_suffix: "VÍDEO",
     },
     en: {
-      page_title: "North Prime Studios — The future of digital entertainment",
-      side_nav_title: "Navigation",
-      nav_home: "Home",
-      nav_launch: "First Release",
-      nav_roadmap: "Roadmap",
-      nav_about: "About Studio",
-      nav_faq: "FAQ",
+      page_title: "North Prime Studios — Independent Game Studio",
+      nav_project: "Project",
+      nav_progress: "Progress",
+      nav_studio: "Studio",
       nav_contact: "Contact",
-      side_theme_title: "Appearance",
-      theme_dark: "Dark",
-      theme_light: "Light",
-      side_lang_title: "Language",
-      hero_slogan: "The future of digital entertainment, made in Northern Minas Gerais.",
-      terminal_label: "Compiling code...",
-      hero_cta_primary: "Explore First Release",
-      launch_tag: "01 — FIRST RELEASE",
-      launch_heading: "In development",
-      game_badge_roblox: "Coming soon on Roblox",
-      game_lead:
-        "Take over a modest Brazilian club and lead its rise to the top — building a true football empire on and off the pitch.",
-      club_caption: "Featured club (real in-game screenshots & clips)",
-      showcase_hint: "Click divisions to evolve the stadium",
-      autoplay_start: "Play evolution",
-      autoplay_stop: "Pause evolution",
-      ladder_caption: "Progression path",
+      menu_open: "Menu",
+      menu_close: "Close",
+      hero_kicker: "INDEPENDENT STUDIO • JURAMENTO, BRAZIL",
+      hero_subtitle: "Simulation and progression games made in Northern Minas Gerais.",
+      hero_cta_primary: "View Futebol Brasileiro Tycoon",
+      spec_project_label: "CURRENT PROJECT",
+      spec_platform_label: "PLATFORM",
+      spec_platform_val: "Roblox • Coming soon",
+      spec_build_label: "BUILD STATUS",
+      spec_build_val: "In polish (80%)",
+      spec_origin_label: "COORDINATES",
+      project_meta: "ROBLOX • COMING SOON",
+      project_desc:
+        "Start in Série D with a basic pitch and build a continental football club on Roblox.",
       div_d: "Série D",
       div_c: "Série C",
       div_b: "Série B",
       div_a: "Série A",
       div_cont: "Continental Division",
-      mech_1_title: "Stadium & Expansion",
+      autoplay_start: "Play evolution",
+      autoplay_stop: "Pause",
+      fullscreen_btn: "Fullscreen ↗",
+      mech_1_title: "Stadium",
       mech_1_desc:
-        "Expand stands, floodlights, and facilities to turn your home ground into a packed fortress.",
+        "Expand stands, floodlights, sections, and club store as attendance grows with each promotion.",
       mech_2_title: "Training Center",
       mech_2_desc:
-        "Upgrade technical facilities, youth academy, and squad prep to dominate higher divisions.",
-      mech_3_title: "Club Empire",
+        "Unlock training pitches, squad logistics, team bus, and helipad to support higher divisions.",
+      mech_3_title: "Club Management",
       mech_3_desc:
-        "Scale revenue, management, and prestige all the way to glory in the Continental Division.",
-      game_cta: "Follow updates on Instagram",
-      game_cta_note: "Devlogs, sneak peeks & playtests on @northprimestudios",
-      road_tag: "02 — DEVELOPMENT ROADMAP",
-      road_heading: "Road to launch",
-      road_status_done: "Completed",
-      road_status_active: "In progress • 80%",
-      road_status_next: "Up next",
-      road_1_title: "Tycoon Core & 6 Clubs",
-      road_1_desc:
-        "Core economy, unique visual identity for 6 clubs, and complete playable base layouts.",
-      road_2_title: "Série D → Continental Evolution",
-      road_2_desc:
-        "All 5 stadium upgrade tiers including training center, megastore, team bus, and helipad.",
-      road_3_title: "Polish & Optimization",
-      road_3_desc:
-        "Progression balancing, responsive UI, and smooth performance across mobile and PC.",
-      road_4_title: "Playtests & Roblox Launch",
-      road_4_desc:
-        "Early community playtests via Instagram followed by the official public launch on Roblox.",
-      about_tag: "03 — ABOUT THE STUDIO",
-      about_heading: "Independence, identity, and obsession with progression.",
+        "Balance revenue and upgrades from Série D to the Continental Division at a steady pace.",
+      project_cta: "Follow development on Instagram ↗",
+      road_kicker: "DEVELOPMENT",
+      road_title: "Status and milestones",
+      road_1_title: "Tycoon core and 6 clubs",
+      road_1_desc: "Core economy and playable club bases with distinct identities for six clubs.",
+      road_2_title: "Série D to Continental tiers",
+      road_2_desc: "Five complete visual upgrade stages for stadium, training center, and grounds.",
+      road_3_title: "Polish and optimization",
+      road_3_desc: "Pacing adjustments, clean UI, and consistent performance on mobile and PC.",
+      road_4_title: "Playtests and Roblox launch",
+      road_4_desc: "Initial community playtests followed by the public release on Roblox.",
+      status_done: "DONE",
+      status_active: "IN POLISH — 80%",
+      status_next: "UP NEXT",
+      about_kicker: "THE STUDIO",
+      about_title: "Made in Northern Minas Gerais.",
       about_p1:
-        "<strong>North Prime Studios</strong> is an independent Brazilian game studio made in Juramento, Northern Minas Gerais. We build engaging digital experiences combining clean art direction, performance, and deeply addictive progression systems.",
+        "North Prime Studios is an independent studio based in Juramento, Minas Gerais, Brazil. We build simulation and management games with clear progression, where every upgrade visibly transforms the world.",
       about_p2:
-        "Every project is engineered down to the details — from the very first click to endgame — turning ambitious ideas into worlds where progression always feels rewarding.",
-      studio_loc: "Juramento, Minas Gerais — Brazil",
-      pillar_1_title: "Roots in Juramento, MG",
-      pillar_1_desc:
-        "Independent creativity made in Northern Minas Gerais and built to reach players worldwide.",
-      pillar_2_title: "Progression Engineering",
-      pillar_2_desc:
-        "Carefully tuned progression loops, clear milestones, and a genuine sense of growth.",
-      pillar_3_title: "Built with Community",
-      pillar_3_desc:
-        "Transparent development, active listening, and updates shaped by players.",
-      faq_tag: "04 — FAQ",
-      faq_heading: "Frequently asked questions",
-      faq_1_q: "When will Futebol Brasileiro Tycoon launch?",
-      faq_1_a:
-        "The game is in its final compilation and polish phase (80%). Playtest and launch dates will be announced first on Instagram @northprimestudios.",
-      faq_2_q: "Will it be free to play on mobile and PC?",
-      faq_2_a:
-        "Yes! Futebol Brasileiro Tycoon will be free on Roblox and is being optimized to run smoothly on both mobile devices and PC.",
-      faq_3_q: "How does club progression work?",
-      faq_3_a:
-        "You start in Série D with a modest stadium. As you grow revenue and upgrade your stadium, training center, and facilities, you climb through Série C, B, A, and reach the Continental Division.",
-      faq_4_q: "How can partners or press contact the studio?",
-      faq_4_a:
-        "Click northprimestudios@gmail.com in the footer or sidebar to open Gmail directly ready to send.",
-      footer_tagline: "Juramento, Northern Minas Gerais — Brazil • northprimestudios.com",
-      footer_rights: "© 2026 North Prime Studios. All rights reserved.",
+        "Our focus is straightforward visual craft, tuned systems, and dependable performance across devices, starting on Roblox.",
+      meta_founded_label: "FOUNDED",
+      meta_location_label: "LOCATION",
+      meta_focus_label: "FOCUS",
+      meta_focus_val: "Simulation and progression",
+      footer_loc: "Juramento, Minas Gerais, Brazil",
+      copy_email: "Copy email",
+      copied_email: "Copied",
+      footer_rights: "© 2026 North Prime Studios",
+      lb_close: "Close [ESC]",
+      clip_suffix: "CLIP",
     },
   };
 
-  let currentLang = "pt";
-  let currentTheme = "dark";
-
-  // ---------- Theme Switcher (Dark / Light) ----------
-  function applyTheme(theme) {
-    currentTheme = theme === "light" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", currentTheme);
-
-    const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) {
-      metaTheme.setAttribute("content", currentTheme === "light" ? "#f6f8fc" : "#080b11");
-    }
-
-    document.querySelectorAll("[data-theme-choice]").forEach((btn) => {
-      const isAct = btn.getAttribute("data-theme-choice") === currentTheme;
-      btn.classList.toggle("active", isAct);
-      btn.setAttribute("aria-pressed", String(isAct));
-    });
-
-    const sun = document.querySelector(".theme-icon-sun");
-    const moon = document.querySelector(".theme-icon-moon");
-    if (sun && moon) {
-      // Show sun when currently dark (click -> light), moon when light (click -> dark)
-      sun.classList.toggle("hidden", currentTheme === "light");
-      moon.classList.toggle("hidden", currentTheme === "dark");
-    }
-
-    try {
-      localStorage.setItem("northprime_theme", currentTheme);
-    } catch {}
-  }
-
-  // ---------- Language Switcher ----------
-  function applyLanguage(lang) {
-    currentLang = TRANSLATIONS[lang] ? lang : "pt";
-    const dict = TRANSLATIONS[currentLang];
-    document.documentElement.lang = currentLang === "pt" ? "pt-BR" : "en";
-    document.title = dict.page_title;
-
-    document.querySelectorAll("[data-i18n]").forEach((el) => {
-      const key = el.getAttribute("data-i18n");
-      if (!key || !(key in dict)) return;
-      if (key === "about_p1") el.innerHTML = dict[key];
-      else el.textContent = dict[key];
-    });
-
-    document.querySelectorAll(".lang-btn").forEach((btn) => {
-      const isAct = btn.getAttribute("data-lang") === currentLang;
-      btn.classList.toggle("active", isAct);
-      btn.setAttribute("aria-pressed", String(isAct));
-    });
-
-    updateStageBadge();
-    const apText = document.getElementById("tycoon-autoplay-text");
-    if (apText) {
-      apText.textContent = autoplayTimer ? dict.autoplay_stop : dict.autoplay_start;
-    }
-
-    try {
-      localStorage.setItem("northprime_lang", currentLang);
-    } catch {}
-  }
-
-  // ---------- Sidebar Drawer & Collapse ----------
-  function isMobileViewport() {
-    return window.innerWidth <= 1120;
-  }
-
-  function closeMobileSidebar() {
-    document.body.classList.remove("sidebar-mobile-open");
-    const bd = document.getElementById("sidebar-backdrop");
-    if (bd) bd.classList.add("hidden");
-  }
-
-  function initSidebar() {
-    const toggleBtn = document.getElementById("sidebar-toggle-btn");
-    const closeBtn = document.getElementById("sidebar-close-btn");
-    const backdrop = document.getElementById("sidebar-backdrop");
-
-    if (toggleBtn) {
-      toggleBtn.addEventListener("click", () => {
-        if (isMobileViewport()) {
-          const opening = !document.body.classList.contains("sidebar-mobile-open");
-          document.body.classList.toggle("sidebar-mobile-open", opening);
-          if (backdrop) backdrop.classList.toggle("hidden", !opening);
-        } else {
-          document.body.classList.toggle("sidebar-collapsed");
-        }
-      });
-    }
-
-    if (closeBtn) closeBtn.addEventListener("click", closeMobileSidebar);
-    if (backdrop) backdrop.addEventListener("click", closeMobileSidebar);
-
-    document.querySelectorAll(".side-link").forEach((link) => {
-      link.addEventListener("click", () => {
-        if (isMobileViewport()) closeMobileSidebar();
-      });
-    });
-
-    window.addEventListener("resize", () => {
-      if (!isMobileViewport()) closeMobileSidebar();
-    });
-  }
-
-  // ---------- Animated Terminal Bar (0% -> 80%) ----------
-  function animateTerminalBar() {
-    const barEl = document.getElementById("terminal-bar");
-    const pctEl = document.getElementById("terminal-pct");
-    if (!barEl || !pctEl) return;
-
-    const totalBlocks = 10;
-    const targetPct = 80;
-    const targetFilled = 8;
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      barEl.textContent = "█".repeat(targetFilled) + "░".repeat(totalBlocks - targetFilled);
-      pctEl.textContent = `${targetPct}%`;
-      return;
-    }
-
-    let step = 0;
-    const steps = 16;
-    const timer = setInterval(() => {
-      step += 1;
-      const pct = Math.round(Math.min(1, step / steps) * targetPct);
-      const filled = Math.min(targetFilled, Math.round((pct / 100) * totalBlocks));
-      barEl.textContent = "█".repeat(filled) + "░".repeat(totalBlocks - filled);
-      pctEl.textContent = `${pct}%`;
-      if (step >= steps) {
-        clearInterval(timer);
-        barEl.textContent = "█".repeat(targetFilled) + "░".repeat(totalBlocks - targetFilled);
-        pctEl.textContent = `${targetPct}%`;
-      }
-    }, 55);
-  }
-
-  // ---------- Interactive Tycoon Club & Division Showcase ----------
   const CLUBS = {
     "rubro-negro-fc": { name: "Rubro-Negro FC", type: "image" },
     "celeste-fc": { name: "Celeste FC", type: "image" },
@@ -334,17 +148,89 @@
   };
 
   const STAGES = [
-    { id: "serie-d", i18n: "div_d" },
-    { id: "serie-c", i18n: "div_c" },
-    { id: "serie-b", i18n: "div_b" },
-    { id: "serie-a", i18n: "div_a" },
-    { id: "continental", i18n: "div_cont" },
+    { id: "serie-d", num: "01", i18n: "div_d" },
+    { id: "serie-c", num: "02", i18n: "div_c" },
+    { id: "serie-b", num: "03", i18n: "div_b" },
+    { id: "serie-a", num: "04", i18n: "div_a" },
+    { id: "continental", num: "05", i18n: "div_cont" },
   ];
 
+  let currentLang = "pt";
   let activeClub = "rubro-negro-fc";
   let activeStage = "continental";
   let autoplayTimer = null;
+  let mobileMenuOpen = false;
 
+  // ---------- Language ----------
+  function applyLanguage(lang) {
+    currentLang = TRANSLATIONS[lang] ? lang : "pt";
+    const dict = TRANSLATIONS[currentLang];
+    document.documentElement.lang = currentLang === "pt" ? "pt-BR" : "en";
+    document.title = dict.page_title;
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (key && key in dict) {
+        el.textContent = dict[key];
+      }
+    });
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      const isAct = btn.getAttribute("data-lang") === currentLang;
+      btn.classList.toggle("active", isAct);
+      btn.setAttribute("aria-pressed", String(isAct));
+    });
+
+    const menuToggle = document.getElementById("menu-toggle");
+    if (menuToggle) {
+      menuToggle.textContent = mobileMenuOpen ? dict.menu_close : dict.menu_open;
+    }
+
+    const apText = document.getElementById("tycoon-autoplay-text");
+    if (apText) {
+      apText.textContent = autoplayTimer ? dict.autoplay_stop : dict.autoplay_start;
+    }
+
+    updateReadout();
+
+    try {
+      localStorage.setItem("northprime_lang", currentLang);
+    } catch {}
+  }
+
+  // ---------- Mobile Menu ----------
+  function setMobileMenu(open) {
+    mobileMenuOpen = open;
+    const menu = document.getElementById("mobile-menu");
+    const toggle = document.getElementById("menu-toggle");
+    const dict = TRANSLATIONS[currentLang];
+
+    if (menu) menu.classList.toggle("hidden", !open);
+    if (toggle) {
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.textContent = open ? dict.menu_close : dict.menu_open;
+    }
+    document.body.style.overflow = open ? "hidden" : "";
+  }
+
+  function initMobileMenu() {
+    const toggle = document.getElementById("menu-toggle");
+    if (toggle) {
+      toggle.addEventListener("click", () => setMobileMenu(!mobileMenuOpen));
+    }
+
+    document.querySelectorAll(".mobile-link").forEach((link) => {
+      link.addEventListener("click", () => setMobileMenu(false));
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 768 && mobileMenuOpen) {
+        setMobileMenu(false);
+      }
+    });
+  }
+
+  // ---------- Showcase ----------
   function preloadClubImages(clubId) {
     const club = CLUBS[clubId];
     if (!club || club.type !== "image") return;
@@ -354,22 +240,32 @@
     });
   }
 
-  function getStageCaption() {
+  function getCurrentStageObj() {
+    return STAGES.find((s) => s.id === activeStage) || STAGES[4];
+  }
+
+  function getCaptionText() {
     const club = CLUBS[activeClub];
-    const stObj = STAGES.find((s) => s.id === activeStage) || STAGES[4];
-    const stageLabel = TRANSLATIONS[currentLang][stObj.i18n] || stObj.id;
-    const suffix = club.type === "video" ? " • Clip" : "";
-    return `${club.name} • ${stageLabel}${suffix}`;
+    const st = getCurrentStageObj();
+    const dict = TRANSLATIONS[currentLang];
+    const stageName = dict[st.i18n] || st.id;
+    const mediaTag = club.type === "video" ? ` • ${dict.clip_suffix}` : "";
+    return `${club.name} • ${stageName}${mediaTag}`;
   }
 
-  function updateStageBadge() {
-    const badge = document.getElementById("tycoon-stage-badge");
-    if (badge) badge.textContent = getStageCaption();
+  function updateReadout() {
+    const st = getCurrentStageObj();
+    const counter = document.getElementById("tycoon-counter");
+    const readout = document.getElementById("tycoon-readout");
     const lbCap = document.getElementById("lb-caption");
-    if (lbCap) lbCap.textContent = getStageCaption();
+    const caption = getCaptionText();
+
+    if (counter) counter.textContent = `${st.num}/05`;
+    if (readout) readout.textContent = caption;
+    if (lbCap) lbCap.textContent = `${st.num}/05 • ${caption}`;
   }
 
-  function renderTycoonMedia() {
+  function renderMedia() {
     const imgEl = document.getElementById("tycoon-img");
     const vidEl = document.getElementById("tycoon-video");
     const club = CLUBS[activeClub];
@@ -387,7 +283,7 @@
         const loader = new Image();
         loader.onload = () => {
           imgEl.src = nextSrc;
-          imgEl.alt = `${club.name} — ${activeStage} — Futebol Brasileiro Tycoon`;
+          imgEl.alt = `${getCaptionText()} — Futebol Brasileiro Tycoon`;
           requestAnimationFrame(() => imgEl.classList.remove("is-swapping"));
         };
         loader.src = nextSrc;
@@ -404,19 +300,19 @@
       }
     }
 
-    document.querySelectorAll(".club-btn").forEach((btn) => {
+    document.querySelectorAll(".club-tab").forEach((btn) => {
       const isAct = btn.getAttribute("data-club") === activeClub;
       btn.classList.toggle("active", isAct);
       btn.setAttribute("aria-selected", String(isAct));
     });
 
-    document.querySelectorAll(".div-step[data-stage]").forEach((btn) => {
+    document.querySelectorAll(".stage-tab").forEach((btn) => {
       const isAct = btn.getAttribute("data-stage") === activeStage;
       btn.classList.toggle("active", isAct);
       btn.setAttribute("aria-selected", String(isAct));
     });
 
-    updateStageBadge();
+    updateReadout();
     syncLightboxIfOpen();
   }
 
@@ -439,10 +335,10 @@
   function startAutoplay() {
     stopAutoplay();
     const club = CLUBS[activeClub];
-    const intervalMs = club && club.type === "video" ? 4200 : 1450;
+    const intervalMs = club && club.type === "video" ? 4200 : 1400;
 
     activeStage = "serie-d";
-    renderTycoonMedia();
+    renderMedia();
 
     const btn = document.getElementById("tycoon-autoplay-btn");
     const icon = document.getElementById("tycoon-autoplay-icon");
@@ -457,14 +353,15 @@
     autoplayTimer = setInterval(() => {
       const idx = STAGES.findIndex((s) => s.id === activeStage);
       activeStage = STAGES[(idx + 1) % STAGES.length].id;
-      renderTycoonMedia();
+      renderMedia();
     }, intervalMs);
   }
 
-  // ---------- Lightbox (Fullscreen Viewer) ----------
+  // ---------- Lightbox ----------
   function syncLightboxIfOpen() {
     const lb = document.getElementById("lightbox");
     if (!lb || lb.classList.contains("hidden")) return;
+
     const lbImg = document.getElementById("lb-img");
     const lbVid = document.getElementById("lb-video");
     const club = CLUBS[activeClub];
@@ -475,6 +372,7 @@
       lbVid.removeAttribute("src");
       lbImg.classList.remove("hidden");
       lbImg.src = `assets/tycoon/${activeClub}/${activeStage}.jpg`;
+      lbImg.alt = `${getCaptionText()} — Futebol Brasileiro Tycoon`;
     } else {
       lbImg.classList.add("hidden");
       lbVid.classList.remove("hidden");
@@ -485,7 +383,7 @@
         lbVid.play().catch(() => {});
       }
     }
-    updateStageBadge();
+    updateReadout();
   }
 
   function openLightbox() {
@@ -510,128 +408,124 @@
   function stepStage(delta) {
     stopAutoplay();
     const idx = STAGES.findIndex((s) => s.id === activeStage);
-    const nextIdx = (idx + delta + STAGES.length) % STAGES.length;
-    activeStage = STAGES[nextIdx].id;
-    renderTycoonMedia();
+    activeStage = STAGES[(idx + delta + STAGES.length) % STAGES.length].id;
+    renderMedia();
   }
 
-  function initTycoonShowcase() {
-    document.querySelectorAll(".club-btn").forEach((btn) => {
+  function initShowcase() {
+    document.querySelectorAll(".club-tab").forEach((btn) => {
       btn.addEventListener("click", () => {
         const clubId = btn.getAttribute("data-club");
         if (!clubId || !CLUBS[clubId]) return;
         const wasPlaying = Boolean(autoplayTimer);
         stopAutoplay();
         activeClub = clubId;
-        renderTycoonMedia();
+        renderMedia();
         if (wasPlaying) startAutoplay();
       });
     });
 
-    document.querySelectorAll(".div-step[data-stage]").forEach((btn) => {
+    document.querySelectorAll(".stage-tab").forEach((btn) => {
       btn.addEventListener("click", () => {
         const st = btn.getAttribute("data-stage");
         if (!st) return;
         stopAutoplay();
         activeStage = st;
-        renderTycoonMedia();
+        renderMedia();
       });
     });
 
     const playBtn = document.getElementById("tycoon-autoplay-btn");
     if (playBtn) {
-      playBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
+      playBtn.addEventListener("click", () => {
         if (autoplayTimer) stopAutoplay();
         else startAutoplay();
       });
     }
 
-    const expandBtn = document.getElementById("tycoon-expand-btn");
-    if (expandBtn) {
-      expandBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        openLightbox();
-      });
-    }
+    document.getElementById("tycoon-expand-btn")?.addEventListener("click", openLightbox);
 
-    const mediaBox = document.querySelector(".game-media");
-    if (mediaBox) {
-      mediaBox.addEventListener("click", openLightbox);
+    const viewport = document.getElementById("stage-viewport");
+    if (viewport) {
+      viewport.addEventListener("click", openLightbox);
+      viewport.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openLightbox();
+        }
+      });
     }
 
     document.getElementById("lb-close")?.addEventListener("click", closeLightbox);
     document.getElementById("lb-prev")?.addEventListener("click", () => stepStage(-1));
     document.getElementById("lb-next")?.addEventListener("click", () => stepStage(1));
     document.getElementById("lightbox")?.addEventListener("click", (e) => {
-      if (e.target.id === "lightbox") closeLightbox();
+      if (e.target.id === "lightbox" || e.target.classList.contains("lb-stage")) {
+        closeLightbox();
+      }
     });
 
     document.addEventListener("keydown", (e) => {
       const lb = document.getElementById("lightbox");
-      if (!lb || lb.classList.contains("hidden")) return;
+      if (!lb || lb.classList.contains("hidden")) {
+        if (e.key === "Escape" && mobileMenuOpen) setMobileMenu(false);
+        return;
+      }
       if (e.key === "Escape") closeLightbox();
       else if (e.key === "ArrowLeft") stepStage(-1);
       else if (e.key === "ArrowRight") stepStage(1);
     });
 
-    renderTycoonMedia();
+    renderMedia();
   }
 
-  // ---------- Scroll Progress, Scroll-Spy & Back to Top ----------
-  function initScrollFeatures() {
-    const progressEl = document.getElementById("scroll-progress");
-    const topBtn = document.getElementById("back-to-top");
-    const sections = ["topo", "lancamento", "roadmap", "estudio", "faq", "contato"]
-      .map((id) => document.getElementById(id))
-      .filter(Boolean);
-
-    function onScroll() {
-      const doc = document.documentElement;
-      const scrollTop = window.scrollY || doc.scrollTop;
-      const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
-
-      if (progressEl) {
-        progressEl.style.width = `${Math.min(100, (scrollTop / maxScroll) * 100)}%`;
-      }
-      if (topBtn) {
-        topBtn.classList.toggle("visible", scrollTop > 420);
-      }
-
-      // Active section in sidebar
-      let currentId = "topo";
-      const offset = scrollTop + 180;
-      for (const sec of sections) {
-        if (sec.offsetTop <= offset) {
-          currentId = sec.id;
-        }
-      }
-      if (scrollTop + window.innerHeight >= doc.scrollHeight - 40) {
-        currentId = "contato";
-      }
-
-      document.querySelectorAll(".side-link").forEach((link) => {
-        link.classList.toggle("active", link.getAttribute("data-section") === currentId);
-      });
+  // ---------- Copy Email ----------
+  async function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return;
     }
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-
-    if (topBtn) {
-      topBtn.addEventListener("click", () => {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
-    }
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
   }
 
-  // ---------- Scroll Reveal ----------
+  function initCopyEmail() {
+    const btn = document.getElementById("copy-email-btn");
+    if (!btn) return;
+    let resetTimer = null;
+
+    btn.addEventListener("click", async () => {
+      const email = btn.getAttribute("data-email") || "northprimestudios@gmail.com";
+      try {
+        await copyText(email);
+        btn.classList.add("copied");
+        btn.textContent = TRANSLATIONS[currentLang].copied_email;
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
+          btn.classList.remove("copied");
+          btn.textContent = TRANSLATIONS[currentLang].copy_email;
+        }, 2000);
+      } catch {}
+    });
+  }
+
+  // ---------- Subtle Opacity Reveal ----------
   function initReveal() {
     const items = document.querySelectorAll(".reveal");
-    if (!("IntersectionObserver" in window)) {
+    if (
+      !("IntersectionObserver" in window) ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
       items.forEach((el) => el.classList.add("in-view"));
       return;
     }
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -641,41 +535,28 @@
           }
         });
       },
-      { threshold: 0.1, rootMargin: "0px 0px -24px 0px" }
+      { threshold: 0.06 }
     );
     items.forEach((el) => observer.observe(el));
   }
 
   // ---------- Boot ----------
   document.addEventListener("DOMContentLoaded", () => {
-    let savedTheme = "dark";
     let savedLang = "pt";
     try {
-      const st = localStorage.getItem("northprime_theme");
-      if (st === "light" || st === "dark") savedTheme = st;
-      const sl = localStorage.getItem("northprime_lang");
-      if (sl === "en" || sl === "pt") savedLang = sl;
+      const stored = localStorage.getItem("northprime_lang");
+      if (stored === "en" || stored === "pt") savedLang = stored;
     } catch {}
 
-    applyTheme(savedTheme);
     applyLanguage(savedLang);
-
-    document.querySelectorAll("[data-theme-choice]").forEach((btn) => {
-      btn.addEventListener("click", () => applyTheme(btn.getAttribute("data-theme-choice")));
-    });
-
-    document.getElementById("quick-theme-btn")?.addEventListener("click", () => {
-      applyTheme(currentTheme === "dark" ? "light" : "dark");
-    });
 
     document.querySelectorAll(".lang-btn").forEach((btn) => {
       btn.addEventListener("click", () => applyLanguage(btn.getAttribute("data-lang")));
     });
 
-    initSidebar();
-    animateTerminalBar();
-    initTycoonShowcase();
-    initScrollFeatures();
+    initMobileMenu();
+    initShowcase();
+    initCopyEmail();
     initReveal();
   });
 })();

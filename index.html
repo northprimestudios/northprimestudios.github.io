@@ -1,596 +1,444 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>North Prime Studios — O futuro do entretenimento digital</title>
+  <title>North Prime Studios — Estúdio Independente de Jogos</title>
   <meta
     name="description"
-    content="North Prime Studios — Estúdio independente brasileiro de jogos feito no Norte de Minas. Primeiro lançamento: Futebol Brasileiro Tycoon (Em breve no Roblox)."
+    content="North Prime Studios. Jogos de simulação e progressão feitos em Juramento, no Norte de Minas. Primeiro título: Futebol Brasileiro Tycoon no Roblox."
   />
-  <meta name="theme-color" content="#090c12" />
+  <meta name="theme-color" content="#070707" />
 
-  <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://northprimestudios.com/" />
   <meta property="og:title" content="North Prime Studios" />
   <meta
     property="og:description"
-    content="O futuro do entretenimento digital, feito no Norte de Minas. Primeiro lançamento: Futebol Brasileiro Tycoon."
+    content="Jogos de simulação e progressão feitos no Norte de Minas. Primeiro título: Futebol Brasileiro Tycoon."
   />
 
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Scroll Reading Progress Bar -->
-  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+  <!-- Fixed Minimal Top Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#topo" class="brand" aria-label="North Prime Studios">
+        <img
+          src="assets/favicon.png"
+          alt="North Prime Studios"
+          class="brand-icon"
+          width="24"
+          height="24"
+        />
+        <span class="brand-name">NORTH PRIME</span>
+      </a>
 
-  <!-- Atmospheric Mountain Background & Theme Overlays -->
-  <div class="bg-scene" aria-hidden="true">
-    <div class="bg-image"></div>
-    <div class="bg-glow"></div>
-    <div class="bg-overlay"></div>
-    <div class="bg-grain"></div>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="#projeto" data-i18n="nav_project">Projeto</a>
+        <a href="#progresso" data-i18n="nav_progress">Progresso</a>
+        <a href="#estudio" data-i18n="nav_studio">Estúdio</a>
+        <a href="#contato" data-i18n="nav_contact">Contato</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" class="lang-btn active" data-lang="pt" aria-pressed="true">PT</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <button
+          type="button"
+          id="menu-toggle"
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          data-i18n="menu_open"
+        >
+          Menu
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Clean Mobile Overlay Menu -->
+  <div id="mobile-menu" class="mobile-menu hidden" role="dialog" aria-modal="true" aria-label="Menu">
+    <nav class="mobile-nav">
+      <a href="#projeto" class="mobile-link" data-i18n="nav_project">Projeto</a>
+      <a href="#progresso" class="mobile-link" data-i18n="nav_progress">Progresso</a>
+      <a href="#estudio" class="mobile-link" data-i18n="nav_studio">Estúdio</a>
+      <a href="#contato" class="mobile-link" data-i18n="nav_contact">Contato</a>
+    </nav>
+    <div class="mobile-meta">
+      <a href="mailto:northprimestudios@gmail.com">northprimestudios@gmail.com</a>
+      <div class="mobile-socials">
+        <a href="https://instagram.com/northprimestudios" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+        <a href="https://x.com/northprimestudios" target="_blank" rel="noopener noreferrer">X ↗</a>
+      </div>
+    </div>
   </div>
 
-  <!-- Sidebar Backdrop (Mobile / Tablet) -->
-  <div id="sidebar-backdrop" class="sidebar-backdrop hidden" aria-hidden="true"></div>
-
-  <!-- Lateral Navigation Sidebar -->
-  <aside id="sidebar" class="sidebar" aria-label="Menu lateral">
-    <div class="sidebar-top">
-      <a href="#topo" class="sidebar-brand" aria-label="North Prime Studios">
-        <img src="assets/favicon.png" alt="Logo North Prime Studios" class="brand-logo logo-for-dark" width="34" height="34" />
-        <img src="assets/favicon-light.png" alt="Logo North Prime Studios" class="brand-logo logo-for-light" width="34" height="34" />
-        <div class="sidebar-brand-text">
-          <span class="sidebar-brand-name">NORTH PRIME STUDIOS</span>
-          <span class="sidebar-brand-sub">Juramento • MG</span>
-        </div>
-      </a>
-      <button type="button" id="sidebar-close-btn" class="icon-btn sidebar-close-btn" aria-label="Fechar menu">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-    </div>
-
-    <div class="sidebar-section">
-      <div class="sidebar-label" data-i18n="side_nav_title">Navegação</div>
-      <nav class="side-nav" aria-label="Seções do site">
-        <a href="#topo" class="side-link active" data-section="topo">
-          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-          <span data-i18n="nav_home">Início</span>
-        </a>
-        <a href="#lancamento" class="side-link" data-section="lancamento">
-          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
-          <span data-i18n="nav_launch">Primeiro Lançamento</span>
-        </a>
-        <a href="#roadmap" class="side-link" data-section="roadmap">
-          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
-          <span data-i18n="nav_roadmap">Roadmap</span>
-        </a>
-        <a href="#estudio" class="side-link" data-section="estudio">
-          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
-          <span data-i18n="nav_about">Sobre o Estúdio</span>
-        </a>
-        <a href="#faq" class="side-link" data-section="faq">
-          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-          <span data-i18n="nav_faq">Dúvidas (FAQ)</span>
-        </a>
-        <a href="#contato" class="side-link" data-section="contato">
-          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-          <span data-i18n="nav_contact">Contato</span>
-        </a>
-      </nav>
-    </div>
-
-    <div class="sidebar-divider"></div>
-
-    <!-- Appearance & Language Controls inside Sidebar -->
-    <div class="sidebar-section">
-      <div class="sidebar-label" data-i18n="side_theme_title">Aparência</div>
-      <div class="theme-segmented" role="group" aria-label="Tema do site">
-        <button type="button" class="theme-opt active" data-theme-choice="dark" aria-pressed="true">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          <span data-i18n="theme_dark">Escuro</span>
-        </button>
-        <button type="button" class="theme-opt" data-theme-choice="light" aria-pressed="false">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-          <span data-i18n="theme_light">Claro</span>
-        </button>
+  <main id="topo">
+    <!-- Asymmetric Editorial Hero (Mountain Background Scoped Here Only) -->
+    <section class="hero">
+      <div class="hero-media" aria-hidden="true">
+        <img src="assets/hero-mountains.jpg" alt="" class="hero-bg-img" />
+        <div class="hero-vignette"></div>
       </div>
 
-      <div class="sidebar-label" style="margin-top: 1rem;" data-i18n="side_lang_title">Idioma</div>
-      <div class="lang-segmented" role="group" aria-label="Idioma / Language">
-        <button type="button" class="lang-btn active" data-lang="pt" aria-pressed="true">Português</button>
-        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">English</button>
-      </div>
-    </div>
-
-    <div class="sidebar-footer">
-      <div class="sidebar-socials">
-        <a href="https://instagram.com/northprimestudios" target="_blank" rel="noopener noreferrer" class="side-social-btn" title="Instagram">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-          <span>Instagram</span>
-        </a>
-        <a href="https://x.com/northprimestudios" target="_blank" rel="noopener noreferrer" class="side-social-btn" title="X">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-          <span>X</span>
-        </a>
-      </div>
-      <a
-        href="https://mail.google.com/mail/?view=cm&fs=1&to=northprimestudios@gmail.com&su=Contato%20-%20North%20Prime%20Studios"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="side-mail-link"
-      >
-        northprimestudios@gmail.com
-      </a>
-    </div>
-  </aside>
-
-  <!-- Main Workspace Wrapper -->
-  <div class="app-wrapper">
-    <!-- Top Header -->
-    <header class="site-header">
-      <div class="container header-inner">
-        <div class="header-left">
-          <button type="button" id="sidebar-toggle-btn" class="icon-btn" aria-label="Abrir ou recolher menu lateral" title="Menu lateral">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="16" y2="18"/></svg>
-          </button>
-
-          <a href="#topo" class="brand" aria-label="North Prime Studios">
-            <img src="assets/favicon.png" alt="Logo North Prime Studios" class="brand-logo logo-for-dark" width="32" height="32" />
-            <img src="assets/favicon-light.png" alt="Logo North Prime Studios" class="brand-logo logo-for-light" width="32" height="32" />
-            <span class="brand-text">NORTH PRIME STUDIOS</span>
-          </a>
-        </div>
-
-        <div class="header-right">
-          <button type="button" id="quick-theme-btn" class="icon-btn" aria-label="Alternar tema claro/escuro" title="Alternar tema">
-            <svg class="theme-icon-sun hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-            <svg class="theme-icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          </button>
-
-          <div class="lang-switch" role="group" aria-label="Idioma / Language">
-            <button type="button" class="lang-btn active" data-lang="pt" aria-pressed="true">PT-BR</button>
-            <span class="lang-sep" aria-hidden="true">/</span>
-            <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
-          </div>
-        </div>
-      </div>
-    </header>
-
-    <main id="topo">
-      <!-- Hero Section -->
-      <section class="hero">
-        <div class="container hero-inner">
-          <h1 class="hero-title reveal">NORTH PRIME STUDIOS</h1>
-
-          <p class="hero-slogan reveal" data-i18n="hero_slogan">
-            O futuro do entretenimento digital, feito no Norte de Minas.
+      <div class="container hero-layout">
+        <div class="hero-main reveal">
+          <p class="mono-meta hero-kicker" data-i18n="hero_kicker">
+            ESTÚDIO INDEPENDENTE • JURAMENTO, MG
           </p>
 
-          <!-- Terminal Progress Bar -->
-          <div class="terminal-box reveal" role="status" aria-live="polite">
-            <span class="terminal-prompt" aria-hidden="true">&gt;</span>
-            <span class="terminal-line">
-              <span class="terminal-brackets">[</span>
-              <span id="terminal-bar" class="terminal-bar" aria-hidden="true">████████░░</span>
-              <span class="terminal-brackets">]</span>
-              <span id="terminal-label" class="terminal-label" data-i18n="terminal_label">Código em compilação...</span>
-              <span id="terminal-pct" class="terminal-pct">80%</span>
-              <span class="terminal-cursor" aria-hidden="true">_</span>
-            </span>
-          </div>
+          <h1 class="hero-title">NORTH PRIME<br />STUDIOS</h1>
 
-          <div class="hero-actions reveal">
-            <a href="#lancamento" class="btn btn-primary" data-i18n="hero_cta_primary">
-              Conhecer Primeiro Lançamento
+          <p class="hero-subtitle" data-i18n="hero_subtitle">
+            Jogos de simulação e progressão feitos no Norte de Minas.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projeto" class="btn btn-solid" data-i18n="hero_cta_primary">
+              Ver Futebol Brasileiro Tycoon
             </a>
             <a
               href="https://instagram.com/northprimestudios"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn btn-ghost"
+              class="btn btn-outline"
             >
               @northprimestudios
             </a>
           </div>
         </div>
 
-        <a href="#lancamento" class="scroll-hint" aria-label="Rolar para o primeiro lançamento">
-          <span class="scroll-line"></span>
-        </a>
-      </section>
+        <!-- Editorial Spec Sheet -->
+        <dl class="hero-specs reveal" aria-label="Ficha técnica">
+          <div class="spec-row">
+            <dt data-i18n="spec_project_label">PROJETO ATUAL</dt>
+            <dd>Futebol Brasileiro Tycoon</dd>
+          </div>
+          <div class="spec-row">
+            <dt data-i18n="spec_platform_label">PLATAFORMA</dt>
+            <dd data-i18n="spec_platform_val">Roblox • Em breve</dd>
+          </div>
+          <div class="spec-row">
+            <dt data-i18n="spec_build_label">STATUS DE BUILD</dt>
+            <dd data-i18n="spec_build_val">Em polimento (80%)</dd>
+          </div>
+          <div class="spec-row">
+            <dt data-i18n="spec_origin_label">COORDENADAS</dt>
+            <dd>JURAMENTO, MG — 16°50'S</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
 
-      <!-- Featured Launch Section -->
-      <section id="lancamento" class="section">
-        <div class="container">
-          <div class="section-head reveal">
-            <span class="section-tag" data-i18n="launch_tag">01 — PRIMEIRO LANÇAMENTO</span>
-            <h2 class="section-title" data-i18n="launch_heading">Em desenvolvimento</h2>
+    <!-- Primary Showcase: Futebol Brasileiro Tycoon -->
+    <section id="projeto" class="section section-showcase">
+      <div class="container container-wide">
+        <div class="showcase-header reveal">
+          <div class="showcase-title-col">
+            <p class="mono-meta" data-i18n="project_meta">ROBLOX • EM BREVE</p>
+            <h2 class="section-title">Futebol Brasileiro Tycoon</h2>
+            <p class="showcase-desc" data-i18n="project_desc">
+              Comece na Série D com um campo simples e construa um gigante continental no Roblox.
+            </p>
           </div>
 
-          <article class="game-card reveal">
-            <div class="game-media">
-              <img
-                id="tycoon-img"
-                src="assets/tycoon/rubro-negro-fc/continental.jpg"
-                alt="Evolução real de estádio no Futebol Brasileiro Tycoon"
-              />
-              <video
-                id="tycoon-video"
-                class="hidden"
-                autoplay
-                loop
-                muted
-                playsinline
-                preload="metadata"
-              ></video>
-              <div class="game-media-overlay"></div>
-              <div class="game-badges">
-                <span class="pill pill-live">
-                  <span class="dot-emerald" aria-hidden="true"></span>
-                  <span data-i18n="game_badge_roblox">Em breve no Roblox</span>
-                </span>
-                <span id="tycoon-stage-badge" class="pill pill-subtle">
-                  Rubro-Negro FC • Divisão Continental
-                </span>
+          <div class="showcase-readout">
+            <span id="tycoon-counter" class="mono-meta readout-counter">05/05</span>
+            <span id="tycoon-readout" class="mono-meta readout-label">RUBRO-NEGRO FC • DIVISÃO CONTINENTAL</span>
+          </div>
+        </div>
+
+        <!-- Media Stage (Clean, Unobstructed 16:9 Viewport) -->
+        <div class="showcase-frame reveal">
+          <div class="stage-viewport" id="stage-viewport" role="button" tabindex="0" aria-label="Abrir mídia em tela cheia">
+            <img
+              id="tycoon-img"
+              src="assets/tycoon/rubro-negro-fc/continental.jpg"
+              alt="Rubro-Negro FC na Divisão Continental em Futebol Brasileiro Tycoon"
+            />
+            <video
+              id="tycoon-video"
+              class="hidden"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="metadata"
+            ></video>
+          </div>
+
+          <!-- Technical Studio Control Panel -->
+          <div class="studio-panel">
+            <!-- Row 1: Club Selector -->
+            <div class="panel-row panel-clubs" role="tablist" aria-label="Selecionar clube">
+              <button type="button" class="club-tab active" data-club="rubro-negro-fc" role="tab" aria-selected="true">
+                <span class="club-swatch" style="background:#dc2626" aria-hidden="true"></span>
+                <span class="club-name">Rubro-Negro FC</span>
+              </button>
+              <button type="button" class="club-tab" data-club="celeste-fc" role="tab" aria-selected="false">
+                <span class="club-swatch" style="background:#2563eb" aria-hidden="true"></span>
+                <span class="club-name">Celeste FC</span>
+              </button>
+              <button type="button" class="club-tab" data-club="alvinegro-fc" role="tab" aria-selected="false">
+                <span class="club-swatch" style="background:#d4d4ce" aria-hidden="true"></span>
+                <span class="club-name">Alvinegro FC</span>
+              </button>
+              <button type="button" class="club-tab" data-club="alviverde-fc" role="tab" aria-selected="false">
+                <span class="club-swatch" style="background:#16a34a" aria-hidden="true"></span>
+                <span class="club-name">Alviverde FC</span>
+                <span class="club-media-flag" aria-label="Vídeo">▶</span>
+              </button>
+              <button type="button" class="club-tab" data-club="imortal-fc" role="tab" aria-selected="false">
+                <span class="club-swatch" style="background:#0284c7" aria-hidden="true"></span>
+                <span class="club-name">Imortal FC</span>
+                <span class="club-media-flag" aria-label="Vídeo">▶</span>
+              </button>
+              <button type="button" class="club-tab" data-club="tricolor-fc" role="tab" aria-selected="false">
+                <span class="club-swatch" style="background:#ea580c" aria-hidden="true"></span>
+                <span class="club-name">Tricolor FC</span>
+                <span class="club-media-flag" aria-label="Vídeo">▶</span>
+              </button>
+            </div>
+
+            <!-- Row 2: Horizontal Division Ruler + Utility Actions -->
+            <div class="panel-row panel-divisions">
+              <div class="division-ruler" role="tablist" aria-label="Divisões do jogo">
+                <button type="button" class="stage-tab" data-stage="serie-d" role="tab" aria-selected="false">
+                  <span class="stage-num">01</span>
+                  <span data-i18n="div_d">Série D</span>
+                </button>
+                <button type="button" class="stage-tab" data-stage="serie-c" role="tab" aria-selected="false">
+                  <span class="stage-num">02</span>
+                  <span data-i18n="div_c">Série C</span>
+                </button>
+                <button type="button" class="stage-tab" data-stage="serie-b" role="tab" aria-selected="false">
+                  <span class="stage-num">03</span>
+                  <span data-i18n="div_b">Série B</span>
+                </button>
+                <button type="button" class="stage-tab" data-stage="serie-a" role="tab" aria-selected="false">
+                  <span class="stage-num">04</span>
+                  <span data-i18n="div_a">Série A</span>
+                </button>
+                <button type="button" class="stage-tab active" data-stage="continental" role="tab" aria-selected="true">
+                  <span class="stage-num">05</span>
+                  <span data-i18n="div_cont">Divisão Continental</span>
+                </button>
               </div>
 
-              <div class="media-controls-right">
-                <button
-                  type="button"
-                  id="tycoon-autoplay-btn"
-                  class="media-play-btn"
-                  aria-pressed="false"
-                >
+              <div class="panel-actions">
+                <button type="button" id="tycoon-autoplay-btn" class="panel-action-btn" aria-pressed="false">
                   <span id="tycoon-autoplay-icon" aria-hidden="true">▶</span>
                   <span id="tycoon-autoplay-text" data-i18n="autoplay_start">Ver evolução</span>
                 </button>
-                <button
-                  type="button"
-                  id="tycoon-expand-btn"
-                  class="media-expand-btn"
-                  title="Tela cheia"
-                  aria-label="Abrir em tela cheia"
-                >
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                <button type="button" id="tycoon-expand-btn" class="panel-action-btn" data-i18n="fullscreen_btn">
+                  Tela cheia ↗
                 </button>
               </div>
             </div>
-
-            <div class="game-content">
-              <div class="game-header">
-                <h3 class="game-title">Futebol Brasileiro Tycoon</h3>
-                <p class="game-lead" data-i18n="game_lead">
-                  Assuma um clube modesto e lidere sua ascensão no cenário nacional — construindo um verdadeiro império dentro e fora de campo.
-                </p>
-              </div>
-
-              <!-- Interactive Club & Division Showcase -->
-              <div class="ladder-block">
-                <div class="showcase-top-row">
-                  <div class="ladder-caption" data-i18n="club_caption">Clube em exibição (prints & vídeos reais in-game)</div>
-                  <div class="showcase-hint" data-i18n="showcase_hint">Clique nas divisões para evoluir o estádio</div>
-                </div>
-
-                <div class="club-selector" role="tablist" aria-label="Selecionar clube">
-                  <button type="button" class="club-btn active" data-club="rubro-negro-fc" role="tab" aria-selected="true">
-                    <span class="club-dot" style="background:#ef4444"></span>
-                    <span>Rubro-Negro FC</span>
-                  </button>
-                  <button type="button" class="club-btn" data-club="celeste-fc" role="tab" aria-selected="false">
-                    <span class="club-dot" style="background:#3b82f6"></span>
-                    <span>Celeste FC</span>
-                  </button>
-                  <button type="button" class="club-btn" data-club="alvinegro-fc" role="tab" aria-selected="false">
-                    <span class="club-dot" style="background:#94a3b8"></span>
-                    <span>Alvinegro FC</span>
-                  </button>
-                  <button type="button" class="club-btn" data-club="alviverde-fc" role="tab" aria-selected="false">
-                    <span class="club-dot" style="background:#22c55e"></span>
-                    <span>Alviverde FC</span>
-                    <span class="media-tag" aria-hidden="true">▶</span>
-                  </button>
-                  <button type="button" class="club-btn" data-club="imortal-fc" role="tab" aria-selected="false">
-                    <span class="club-dot" style="background:#0ea5e9"></span>
-                    <span>Imortal FC</span>
-                    <span class="media-tag" aria-hidden="true">▶</span>
-                  </button>
-                  <button type="button" class="club-btn" data-club="tricolor-fc" role="tab" aria-selected="false">
-                    <span class="club-dot" style="background:#f97316"></span>
-                    <span>Tricolor FC</span>
-                    <span class="media-tag" aria-hidden="true">▶</span>
-                  </button>
-                </div>
-
-                <div class="ladder-caption" style="margin-top: 1rem;" data-i18n="ladder_caption">Jornada de ascensão</div>
-                <div class="division-ladder" role="tablist" aria-label="Divisões do jogo">
-                  <button type="button" class="div-step" data-stage="serie-d" role="tab" aria-selected="false">
-                    <span data-i18n="div_d">Série D</span>
-                  </button>
-                  <span class="div-arrow" aria-hidden="true">→</span>
-                  <button type="button" class="div-step" data-stage="serie-c" role="tab" aria-selected="false">
-                    <span data-i18n="div_c">Série C</span>
-                  </button>
-                  <span class="div-arrow" aria-hidden="true">→</span>
-                  <button type="button" class="div-step" data-stage="serie-b" role="tab" aria-selected="false">
-                    <span data-i18n="div_b">Série B</span>
-                  </button>
-                  <span class="div-arrow" aria-hidden="true">→</span>
-                  <button type="button" class="div-step" data-stage="serie-a" role="tab" aria-selected="false">
-                    <span data-i18n="div_a">Série A</span>
-                  </button>
-                  <span class="div-arrow" aria-hidden="true">→</span>
-                  <button type="button" class="div-step div-step-apex active" data-stage="continental" role="tab" aria-selected="true">
-                    <span data-i18n="div_cont">Divisão Continental</span>
-                  </button>
-                </div>
-              </div>
-
-              <!-- Core Mechanics Grid -->
-              <div class="mechanics-grid">
-                <div class="mech-item">
-                  <div class="mech-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 20V9l7-4 7 4v11"/><path d="M9 20v-6h6v6"/></svg>
-                  </div>
-                  <div>
-                    <h4 data-i18n="mech_1_title">Estádio & Expansão</h4>
-                    <p data-i18n="mech_1_desc">Amplie arquibancadas, iluminação e setores para transformar sua casa em um caldeirão lotado.</p>
-                  </div>
-                </div>
-
-                <div class="mech-item">
-                  <div class="mech-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-                  </div>
-                  <div>
-                    <h4 data-i18n="mech_2_title">Centro de Treinamento</h4>
-                    <p data-i18n="mech_2_desc">Evolua estruturas técnicas, base e preparação do elenco para encarar divisões cada vez mais fortes.</p>
-                  </div>
-                </div>
-
-                <div class="mech-item">
-                  <div class="mech-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
-                  </div>
-                  <div>
-                    <h4 data-i18n="mech_3_title">Império do Clube</h4>
-                    <p data-i18n="mech_3_desc">Escale receita, gestão e prestígio até conquistar a glória máxima na Divisão Continental.</p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="game-cta-row">
-                <a
-                  href="https://instagram.com/northprimestudios"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-primary btn-with-icon"
-                >
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-                  <span data-i18n="game_cta">Acompanhar novidades no Instagram</span>
-                </a>
-                <span class="game-cta-note" data-i18n="game_cta_note">Devlogs, prévias e datas de teste no @northprimestudios</span>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- Roadmap Section -->
-      <section id="roadmap" class="section">
-        <div class="container">
-          <div class="section-head reveal">
-            <span class="section-tag" data-i18n="road_tag">02 — ROADMAP DE DESENVOLVIMENTO</span>
-            <h2 class="section-title" data-i18n="road_heading">Rumo ao lançamento</h2>
-          </div>
-
-          <div class="roadmap-grid reveal">
-            <div class="road-card road-done">
-              <div class="road-top">
-                <span class="road-badge badge-done" data-i18n="road_status_done">Concluído</span>
-                <span class="road-step">01</span>
-              </div>
-              <h3 data-i18n="road_1_title">Base do Tycoon & 6 Clubes</h3>
-              <p data-i18n="road_1_desc">Sistema econômico, identidade visual exclusiva para 6 clubes e arquitetura completa das bases jogáveis.</p>
-            </div>
-
-            <div class="road-card road-done">
-              <div class="road-top">
-                <span class="road-badge badge-done" data-i18n="road_status_done">Concluído</span>
-                <span class="road-step">02</span>
-              </div>
-              <h3 data-i18n="road_2_title">Evolução Série D → Continental</h3>
-              <p data-i18n="road_2_desc">Todos os 5 estágios de evolução do estádio, centro de treinamento, megastore, ônibus e heliponto.</p>
-            </div>
-
-            <div class="road-card road-active">
-              <div class="road-top">
-                <span class="road-badge badge-progress" data-i18n="road_status_active">Em andamento • 80%</span>
-                <span class="road-step">03</span>
-              </div>
-              <h3 data-i18n="road_3_title">Polimento & Otimização</h3>
-              <p data-i18n="road_3_desc">Balanceamento de progressão, interface responsiva e performance fluida no celular e no PC.</p>
-            </div>
-
-            <div class="road-card road-next">
-              <div class="road-top">
-                <span class="road-badge badge-next" data-i18n="road_status_next">Próximo passo</span>
-                <span class="road-step">04</span>
-              </div>
-              <h3 data-i18n="road_4_title">Testes & Lançamento no Roblox</h3>
-              <p data-i18n="road_4_desc">Acesso antecipado com a comunidade do Instagram seguido pelo lançamento oficial para todos os jogadores.</p>
-            </div>
           </div>
         </div>
-      </section>
 
-      <!-- About Studio Section -->
-      <section id="estudio" class="section section-about">
-        <div class="container">
-          <div class="about-layout">
-            <div class="about-intro reveal">
-              <span class="section-tag" data-i18n="about_tag">03 — SOBRE O ESTÚDIO</span>
-              <h2 class="section-title" data-i18n="about_heading">
-                Independência, identidade e obsessão por progressão.
-              </h2>
-              <p class="about-text" data-i18n="about_p1">
-                A <strong>North Prime Studios</strong> é um estúdio independente brasileiro feito em Juramento, no Norte de Minas Gerais. Nascemos com o propósito de construir experiências digitais marcantes, unindo direção visual limpa, performance e sistemas de progressão profundamente viciantes.
-              </p>
-              <p class="about-text" data-i18n="about_p2">
-                Cada projeto é projetado nos detalhes — do primeiro clique até o endgame — para transformar ideias ambiciosas em mundos onde evoluir sempre compensa.
-              </p>
-              <div class="studio-mark-card">
-                <img src="assets/logo-white.png" alt="Logo oficial North Prime Studios" class="studio-mark-img logo-for-dark" />
-                <img src="assets/logo-black.png" alt="Logo oficial North Prime Studios" class="studio-mark-img logo-for-light" />
-                <div class="studio-mark-meta">
-                  <span class="studio-mark-title">North Prime Studios</span>
-                  <span class="studio-mark-loc" data-i18n="studio_loc">Juramento, Minas Gerais — Brasil</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="pillars-grid reveal">
-              <div class="pillar-card">
-                <span class="pillar-num">01</span>
-                <h3 data-i18n="pillar_1_title">Raiz em Juramento, MG</h3>
-                <p data-i18n="pillar_1_desc">Criatividade independente feita no Norte de Minas e pensada para alcançar jogadores no mundo inteiro.</p>
-              </div>
-              <div class="pillar-card">
-                <span class="pillar-num">02</span>
-                <h3 data-i18n="pillar_2_title">Sistemas de Progressão</h3>
-                <p data-i18n="pillar_2_desc">Loops de evolução bem calibrados, metas claras e sensação real de crescimento contínuo.</p>
-              </div>
-              <div class="pillar-card">
-                <span class="pillar-num">03</span>
-                <h3 data-i18n="pillar_3_title">Construído com a Comunidade</h3>
-                <p data-i18n="pillar_3_desc">Desenvolvimento transparente, escuta ativa e atualizações guiadas por quem joga.</p>
-              </div>
-            </div>
+        <!-- 3-Column Editorial Mechanics Grid (1px Dividers, No Cards/Icons) -->
+        <div class="mechanics-grid reveal">
+          <div class="mech-col">
+            <h3 data-i18n="mech_1_title">Estádio</h3>
+            <p data-i18n="mech_1_desc">
+              Expanda arquibancadas, iluminação, setores e loja oficial conforme o público cresce a cada acesso.
+            </p>
+          </div>
+          <div class="mech-col">
+            <h3 data-i18n="mech_2_title">Centro de Treinamento</h3>
+            <p data-i18n="mech_2_desc">
+              Desbloqueie campos auxiliares, logística de equipe, ônibus e heliponto para sustentar a subida.
+            </p>
+          </div>
+          <div class="mech-col">
+            <h3 data-i18n="mech_3_title">Gestão do Clube</h3>
+            <p data-i18n="mech_3_desc">
+              Equilibre receita e investimento da Série D até a Divisão Continental sem quebrar o ritmo de jogo.
+            </p>
           </div>
         </div>
-      </section>
 
-      <!-- FAQ Section -->
-      <section id="faq" class="section">
-        <div class="container">
-          <div class="section-head reveal">
-            <span class="section-tag" data-i18n="faq_tag">04 — PERGUNTAS FREQUENTES</span>
-            <h2 class="section-title" data-i18n="faq_heading">Tire suas dúvidas</h2>
+        <div class="showcase-foot reveal">
+          <a
+            href="https://instagram.com/northprimestudios"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-link"
+            data-i18n="project_cta"
+          >
+            Acompanhar o desenvolvimento no Instagram ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Status & Roadmap (Horizontal Editorial Table) -->
+    <section id="progresso" class="section section-border-top">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="mono-meta" data-i18n="road_kicker">DESENVOLVIMENTO</p>
+          <h2 class="section-title" data-i18n="road_title">Status e etapas</h2>
+        </div>
+
+        <ol class="roadmap-table reveal">
+          <li class="roadmap-row">
+            <span class="road-num">01</span>
+            <h3 class="road-name" data-i18n="road_1_title">Base do Tycoon e 6 clubes</h3>
+            <p class="road-desc" data-i18n="road_1_desc">Economia principal e estrutura jogável própria para seis clubes brasileiros.</p>
+            <span class="road-status status-done" data-i18n="status_done">CONCLUÍDO</span>
+          </li>
+
+          <li class="roadmap-row">
+            <span class="road-num">02</span>
+            <h3 class="road-name" data-i18n="road_2_title">Evolução da Série D à Continental</h3>
+            <p class="road-desc" data-i18n="road_2_desc">Cinco estágios visuais completos de estádio, CT e instalações do clube.</p>
+            <span class="road-status status-done" data-i18n="status_done">CONCLUÍDO</span>
+          </li>
+
+          <li class="roadmap-row is-current">
+            <span class="road-num">03</span>
+            <h3 class="road-name" data-i18n="road_3_title">Polimento e otimização</h3>
+            <p class="road-desc" data-i18n="road_3_desc">Ajuste de progressão, interface limpa e estabilidade no celular e no PC.</p>
+            <span class="road-status status-active" data-i18n="status_active">EM POLIMENTO — 80%</span>
+          </li>
+
+          <li class="roadmap-row">
+            <span class="road-num">04</span>
+            <h3 class="road-name" data-i18n="road_4_title">Testes e lançamento no Roblox</h3>
+            <p class="road-desc" data-i18n="road_4_desc">Testes iniciais com a comunidade seguidos pela abertura pública no Roblox.</p>
+            <span class="road-status status-next" data-i18n="status_next">PRÓXIMA ETAPA</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- About Studio (Asymmetric 2-Column Editorial) -->
+    <section id="estudio" class="section section-border-top">
+      <div class="container">
+        <div class="about-grid reveal">
+          <div class="about-left">
+            <p class="mono-meta" data-i18n="about_kicker">O ESTÚDIO</p>
+            <h2 class="section-title" data-i18n="about_title">Feito no Norte de Minas.</h2>
+            <img
+              src="assets/logo-white.png"
+              alt="Logo North Prime Studios"
+              class="about-logo"
+              width="140"
+            />
           </div>
 
-          <div class="faq-list reveal">
-            <details class="faq-item" open>
-              <summary data-i18n="faq_1_q">Quando o Futebol Brasileiro Tycoon será lançado?</summary>
-              <p data-i18n="faq_1_a">O jogo está em fase avançada de compilação e polimento (80%). Anunciaremos as datas de teste e o lançamento oficial em primeira mão no Instagram @northprimestudios.</p>
-            </details>
-            <details class="faq-item">
-              <summary data-i18n="faq_2_q">O jogo será gratuito e vai rodar em celular e PC?</summary>
-              <p data-i18n="faq_2_a">Sim! O Futebol Brasileiro Tycoon será gratuito para jogar no Roblox e está sendo otimizado para rodar com fluidez tanto no celular quanto no PC.</p>
-            </details>
-            <details class="faq-item">
-              <summary data-i18n="faq_3_q">Como funciona a evolução dos clubes no jogo?</summary>
-              <p data-i18n="faq_3_a">Você escolhe seu clube e começa na Série D com uma estrutura simples. Conforme gera receita e evolui estádio, centro de treinamento e instalações, sobe para Série C, Série B, Série A e conquista a Divisão Continental.</p>
-            </details>
-            <details class="faq-item">
-              <summary data-i18n="faq_4_q">Como falar com o estúdio para parcerias ou imprensa?</summary>
-              <p data-i18n="faq_4_a">Basta clicar no nosso e-mail northprimestudios@gmail.com no rodapé ou no menu lateral para abrir direto o Gmail pronto para envio.</p>
-            </details>
+          <div class="about-right">
+            <p class="about-paragraph" data-i18n="about_p1">
+              A North Prime Studios é um estúdio independente sediado em Juramento, no Norte de Minas Gerais. Criamos jogos focados em simulação, gestão e progressão clara, onde cada melhoria muda o que acontece em tela.
+            </p>
+            <p class="about-paragraph" data-i18n="about_p2">
+              Nosso trabalho prioriza acabamento visual direto, sistemas bem calibrados e desempenho consistente em qualquer dispositivo, começando pelo ecossistema do Roblox.
+            </p>
+
+            <dl class="about-meta">
+              <div class="about-meta-item">
+                <dt data-i18n="meta_founded_label">FUNDAÇÃO</dt>
+                <dd>2026</dd>
+              </div>
+              <div class="about-meta-item">
+                <dt data-i18n="meta_location_label">LOCALIZAÇÃO</dt>
+                <dd>Juramento, MG</dd>
+              </div>
+              <div class="about-meta-item">
+                <dt data-i18n="meta_focus_label">FOCO</dt>
+                <dd data-i18n="meta_focus_val">Simulação e progressão</dd>
+              </div>
+            </dl>
           </div>
         </div>
-      </section>
-    </main>
+      </div>
+    </section>
+  </main>
 
-    <!-- Footer & Social Links -->
-    <footer id="contato" class="site-footer">
-      <div class="container footer-inner">
+  <!-- Minimal Functional Footer -->
+  <footer id="contato" class="site-footer">
+    <div class="container">
+      <div class="footer-top">
         <div class="footer-brand">
-          <div class="footer-logo-row">
-            <img src="assets/favicon.png" alt="Logo North Prime Studios" class="brand-logo logo-for-dark" width="30" height="30" />
-            <img src="assets/favicon-light.png" alt="Logo North Prime Studios" class="brand-logo logo-for-light" width="30" height="30" />
-            <span class="footer-name">NORTH PRIME STUDIOS</span>
-          </div>
-          <p class="footer-tagline" data-i18n="footer_tagline">
-            Juramento, Norte de Minas Gerais — Brasil • northprimestudios.com
-          </p>
+          <span class="footer-title">NORTH PRIME STUDIOS</span>
+          <p class="footer-location" data-i18n="footer_loc">Juramento, Norte de Minas Gerais, Brasil</p>
         </div>
 
-        <div class="footer-actions">
-          <div class="social-links" aria-label="Redes sociais oficiais">
+        <div class="footer-contact">
+          <div class="contact-email-group">
+            <a href="mailto:northprimestudios@gmail.com" class="email-link">
+              northprimestudios@gmail.com
+            </a>
+            <button
+              type="button"
+              id="copy-email-btn"
+              class="copy-btn"
+              data-email="northprimestudios@gmail.com"
+              data-i18n="copy_email"
+            >
+              Copiar e-mail
+            </button>
+          </div>
+
+          <div class="footer-socials">
             <a
               href="https://instagram.com/northprimestudios"
               target="_blank"
               rel="noopener noreferrer"
-              class="social-btn"
-              aria-label="Instagram"
-              title="Instagram @northprimestudios"
+              class="social-link"
             >
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-              <span>Instagram</span>
+              Instagram ↗
             </a>
-
             <a
               href="https://x.com/northprimestudios"
               target="_blank"
               rel="noopener noreferrer"
-              class="social-btn"
-              aria-label="X (Twitter)"
-              title="X @northprimestudios"
+              class="social-link"
             >
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-              <span>X</span>
+              X ↗
             </a>
           </div>
-
-          <a
-            href="https://mail.google.com/mail/?view=cm&fs=1&to=northprimestudios@gmail.com&su=Contato%20-%20North%20Prime%20Studios"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="email-gmail-btn"
-            title="Enviar e-mail pelo Gmail"
-          >
-            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-            <span>northprimestudios@gmail.com</span>
-          </a>
         </div>
       </div>
 
-      <div class="container footer-bottom">
-        <span data-i18n="footer_rights">© 2026 North Prime Studios. Todos os direitos reservados.</span>
-        <a
-          href="https://mail.google.com/mail/?view=cm&fs=1&to=northprimestudios@gmail.com&su=Contato%20-%20North%20Prime%20Studios"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="footer-mono footer-email-link"
-        >northprimestudios@gmail.com</a>
+      <div class="footer-bottom">
+        <span data-i18n="footer_rights">© 2026 North Prime Studios</span>
+        <span class="mono-meta">northprimestudios.com</span>
       </div>
-    </footer>
-  </div>
+    </div>
+  </footer>
 
-  <!-- Fullscreen Lightbox Modal for Game Media -->
+  <!-- Fullscreen Lightbox Modal -->
   <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Visualizador em tela cheia">
-    <button type="button" id="lb-close" class="lb-btn lb-close" aria-label="Fechar">✕</button>
-    <button type="button" id="lb-prev" class="lb-btn lb-prev" aria-label="Divisão anterior">‹</button>
+    <div class="lb-topbar">
+      <span id="lb-caption" class="mono-meta lb-caption"></span>
+      <div class="lb-controls">
+        <button type="button" id="lb-prev" class="lb-btn" aria-label="Divisão anterior">←</button>
+        <button type="button" id="lb-next" class="lb-btn" aria-label="Próxima divisão">→</button>
+        <button type="button" id="lb-close" class="lb-btn" aria-label="Fechar" data-i18n="lb_close">Fechar [ESC]</button>
+      </div>
+    </div>
     <div class="lb-stage">
       <img id="lb-img" alt="Preview em tela cheia" />
       <video id="lb-video" class="hidden" autoplay loop muted playsinline controls></video>
-      <div id="lb-caption" class="lb-caption"></div>
     </div>
-    <button type="button" id="lb-next" class="lb-btn lb-next" aria-label="Próxima divisão">›</button>
   </div>
-
-  <!-- Back to Top Button -->
-  <button type="button" id="back-to-top" class="back-to-top" aria-label="Voltar ao topo" title="Voltar ao topo">
-    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
-  </button>
 
   <script src="script.js"></script>
 </body>
