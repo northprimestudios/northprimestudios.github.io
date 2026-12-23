@@ -67,6 +67,7 @@
       footer_rights: "© 2026 North Prime Studios",
       lb_close: "Fechar [ESC]",
       clip_suffix: "VÍDEO",
+      loading_video: "CARREGANDO...",
     },
     en: {
       page_title: "North Prime Studios — Independent Game Studio",
@@ -135,6 +136,7 @@
       footer_rights: "© 2026 North Prime Studios",
       lb_close: "Close [ESC]",
       clip_suffix: "CLIP",
+      loading_video: "LOADING...",
     },
   };
 
@@ -265,14 +267,32 @@
     if (lbCap) lbCap.textContent = `${st.num}/05 • ${caption}`;
   }
 
+  function setVideoLoading(videoEl, indicatorEl, isLoading) {
+    if (!videoEl) return;
+    videoEl.classList.toggle("is-loading", isLoading);
+    if (indicatorEl) {
+      indicatorEl.classList.toggle("hidden", !isLoading);
+    }
+  }
+
+  function bindVideoLoadingEvents(videoEl, indicatorEl) {
+    if (!videoEl) return;
+    const clear = () => setVideoLoading(videoEl, indicatorEl, false);
+    videoEl.addEventListener("loadeddata", clear);
+    videoEl.addEventListener("canplay", clear);
+    videoEl.addEventListener("error", clear);
+  }
+
   function renderMedia() {
     const imgEl = document.getElementById("tycoon-img");
     const vidEl = document.getElementById("tycoon-video");
+    const stageLoader = document.getElementById("stage-loading");
     const club = CLUBS[activeClub];
     if (!imgEl || !vidEl || !club) return;
 
     if (club.type === "image") {
       vidEl.pause();
+      setVideoLoading(vidEl, stageLoader, false);
       vidEl.classList.add("hidden");
       vidEl.removeAttribute("src");
       imgEl.classList.remove("hidden");
@@ -294,6 +314,7 @@
       vidEl.classList.remove("hidden");
       const nextSrc = `assets/tycoon/${activeClub}/${activeStage}.mp4`;
       if (vidEl.getAttribute("src") !== nextSrc) {
+        setVideoLoading(vidEl, stageLoader, true);
         vidEl.src = nextSrc;
         vidEl.load();
         vidEl.play().catch(() => {});
@@ -364,10 +385,12 @@
 
     const lbImg = document.getElementById("lb-img");
     const lbVid = document.getElementById("lb-video");
+    const lbLoader = document.getElementById("lb-loading");
     const club = CLUBS[activeClub];
 
     if (club.type === "image") {
       lbVid.pause();
+      setVideoLoading(lbVid, lbLoader, false);
       lbVid.classList.add("hidden");
       lbVid.removeAttribute("src");
       lbImg.classList.remove("hidden");
@@ -378,6 +401,7 @@
       lbVid.classList.remove("hidden");
       const src = `assets/tycoon/${activeClub}/${activeStage}.mp4`;
       if (lbVid.getAttribute("src") !== src) {
+        setVideoLoading(lbVid, lbLoader, true);
         lbVid.src = src;
         lbVid.load();
         lbVid.play().catch(() => {});
@@ -397,8 +421,10 @@
   function closeLightbox() {
     const lb = document.getElementById("lightbox");
     const lbVid = document.getElementById("lb-video");
+    const lbLoader = document.getElementById("lb-loading");
     if (lbVid) {
       lbVid.pause();
+      setVideoLoading(lbVid, lbLoader, false);
       lbVid.removeAttribute("src");
     }
     if (lb) lb.classList.add("hidden");
@@ -413,6 +439,15 @@
   }
 
   function initShowcase() {
+    bindVideoLoadingEvents(
+      document.getElementById("tycoon-video"),
+      document.getElementById("stage-loading")
+    );
+    bindVideoLoadingEvents(
+      document.getElementById("lb-video"),
+      document.getElementById("lb-loading")
+    );
+
     document.querySelectorAll(".club-tab").forEach((btn) => {
       btn.addEventListener("click", () => {
         const clubId = btn.getAttribute("data-club");

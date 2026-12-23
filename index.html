@@ -17,6 +17,25 @@
     property="og:description"
     content="Jogos de simulação e progressão feitos no Norte de Minas. Primeiro título: Futebol Brasileiro Tycoon."
   />
+  <meta
+    property="og:image"
+    content="https://northprimestudios.com/assets/tycoon/rubro-negro-fc/continental.jpg"
+  />
+  <meta
+    property="og:image:alt"
+    content="Estádio do Rubro-Negro FC na Divisão Continental em Futebol Brasileiro Tycoon, jogo da North Prime Studios no Roblox"
+  />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="North Prime Studios — Estúdio Independente de Jogos" />
+  <meta
+    name="twitter:description"
+    content="Jogos de simulação e progressão feitos no Norte de Minas. Primeiro título: Futebol Brasileiro Tycoon no Roblox."
+  />
+  <meta
+    name="twitter:image"
+    content="https://northprimestudios.com/assets/tycoon/rubro-negro-fc/continental.jpg"
+  />
 
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -96,7 +115,7 @@
       </div>
 
       <div class="container hero-layout">
-        <div class="hero-main reveal">
+        <div class="hero-main">
           <p class="mono-meta hero-kicker" data-i18n="hero_kicker">
             ESTÚDIO INDEPENDENTE • JURAMENTO, MG
           </p>
@@ -123,7 +142,7 @@
         </div>
 
         <!-- Editorial Spec Sheet -->
-        <dl class="hero-specs reveal" aria-label="Ficha técnica">
+        <dl class="hero-specs" aria-label="Ficha técnica">
           <div class="spec-row">
             <dt data-i18n="spec_project_label">PROJETO ATUAL</dt>
             <dd>Futebol Brasileiro Tycoon</dd>
@@ -179,6 +198,14 @@
               playsinline
               preload="metadata"
             ></video>
+            <span
+              id="stage-loading"
+              class="stage-loading hidden"
+              aria-live="polite"
+              data-i18n="loading_video"
+            >
+              CARREGANDO...
+            </span>
           </div>
 
           <!-- Technical Studio Control Panel -->
@@ -437,6 +464,14 @@
     <div class="lb-stage">
       <img id="lb-img" alt="Preview em tela cheia" />
       <video id="lb-video" class="hidden" autoplay loop muted playsinline controls></video>
+      <span
+        id="lb-loading"
+        class="stage-loading hidden"
+        aria-live="polite"
+        data-i18n="loading_video"
+      >
+        CARREGANDO...
+      </span>
     </div>
   </div>
 
